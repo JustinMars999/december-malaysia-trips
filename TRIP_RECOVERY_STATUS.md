@@ -28,7 +28,7 @@ The editable report and designed PDF use the same 77 distinct URL targets. The h
 
 ## Remaining limits
 
-A prior session mentioned 43 researched records and 78 wishlist records. Those exact datasets could not be recovered. The catalogue here records its own traceable sources.
+An earlier session mentioned a 43-record research list and a 78-record wishlist. The original files remain unlocated. The [original trip backup ZIP](plans/originals/Malaysia_December_2026_Original_Documents_Backup.zip) contains the two PDFs, Excel budget, earlier planning note and checksum manifest. A title search for “wishlist” in ChatGPT Library returned no match. The 129-row catalogue identifies the source for each of its entries.
 
 No bookings or payments have been made. Version 3 includes dated hostel and rental offers, a seat-inventory snapshot and map readings. Recheck live fares, availability, taxes, special handovers, venue holiday hours and school-holiday traffic. The research date was outside the seven-day weather forecast window for 19–21 December. Check MET Malaysia from 15 December and check warnings immediately before heading to the coast.
 

@@ -17,3 +17,7 @@ The earlier guides remain accessible through their [Version 1 Library link](http
 The [original Excel workbook](../budgets/3_Idiot_Travel_Budget_Comparison.xlsx) was recovered from its [ChatGPT Library item](https://chatgpt.com/library?file_id=libfile_fde3_f-52d92a33d8588191ac32ec93da1148d4_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal). Its 14,920 bytes match the previously recorded SHA-256 `246bf9e5c3615a549a1a52d128887f13db0c13ece74adac417578a6b58ae17e5`. It contains the **Budget comparison** and **Actuals** worksheets.
 
 The [worksheet value snapshot](../budgets/workbook_value_snapshot_2026-11-22.txt) and [budget comparison summary](../budgets/2026-11-22-comparison.md) remain available for reading on a phone.
+
+## Original documents ZIP
+
+The [original downloadable backup](../plans/originals/Malaysia_December_2026_Original_Documents_Backup.zip) was recovered from its [ChatGPT Library item](https://chatgpt.com/space/file/libfile_fde3_f-117fc348649c81919f2364e1f0a9385a_0a9fe398f3f88191b8c73f91d65b5109). It is 17,165,148 bytes with SHA-256 `5e2dcbc700b00b8dbffa3de8198426c882f04078587d5c8b17a3df60d99a15ca`. The four documents inside match the individually archived Version 1 and Version 2 PDFs, budget workbook and previous planning note. The fifth member, `README_AND_SHA256.txt`, is the original checksum manifest.

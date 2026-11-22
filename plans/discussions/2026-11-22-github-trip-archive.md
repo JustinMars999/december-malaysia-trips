@@ -498,6 +498,8 @@ ZIP archive, approximately 17 MB
 
 [Download the original documents backup](sandbox:/mnt/data/Malaysia_December_2026_Original_Documents_Backup.zip)
 
+[Verified copy of the original ZIP on GitHub](../originals/Malaysia_December_2026_Original_Documents_Backup.zip)
+
 The ZIP is a separate downloadable backup. The original PDF and Excel binaries still need to be uploaded to GitHub if you want them stored directly in the repository. Their contents, source links and planning history are already archived there.
 
 Your future updates can follow the saved `AGENTS.md` instructions, including keeping every unused food and location suggestion.
