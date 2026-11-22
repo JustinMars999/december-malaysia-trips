@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#113e37">
+  <meta name="description" content="Choose a food stop or sight on the Butterworth, Kuala Lumpur and Port Dickson trip and get directions from your phone.">
+  <title>KL &amp; the Coast — Trip map</title>
+  <link rel="icon" href="./compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./map.css">
+  <script type="module" src="./trip.js"></script>
+</head>
+<body>
+  <a class="skip" href="#destination">Skip to selected stop</a>
+  <header class="masthead">
+    <div class="brand"><img src="./compass.svg" width="39" height="39" alt=""><span>KL <i>&amp;</i> the Coast</span></div>
+    <span class="site-name">Trip map</span>
+    <span class="header-dates"><span data-icon="calendar"></span>19–21 Dec 2026</span>
+  </header>
+  <button type="button" id="mobile-stops" class="mobile-stops" aria-controls="directory" aria-expanded="false"><span data-icon="list"></span>Choose a stop<span class="mobile-count" id="mobile-count"></span></button>
+  <div class="layout">
+    <aside id="directory" class="directory" aria-labelledby="stops-heading">
+      <div class="filter-panel">
+        <div class="section-title"><h1 id="stops-heading">Trip stops</h1><span class="total" id="total" aria-label="Number of stops"></span><button type="button" id="close-stops" class="icon-button close-stops" aria-label="Close stop list"><span data-icon="close"></span></button></div>
+        <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search places and food" aria-label="Search places and food"></label>
+        <div class="days" role="group" aria-label="Filter stops by day" id="days"></div>
+        <div class="kinds" role="group" aria-label="Filter by type" id="kinds"></div>
+      </div>
+      <nav class="stop-list" id="stop-list" aria-label="Places and food shops"></nav>
+      <div class="directory-foot"><span data-icon="train"></span>Butterworth round trip</div>
+    </aside>
+    <main id="destination" tabindex="-1">
+      <div class="main-inner">
+        <section class="place-heading" aria-labelledby="place-name">
+          <div class="place-meta"><span id="category-tag" class="category-tag"></span><span class="meta-divider" aria-hidden="true"></span><span id="place-day"></span></div>
+          <h2 id="place-name">Trip map</h2>
+          <p class="locality"><span data-icon="pin"></span><span id="place-location"></span></p>
+        </section>
+        <div class="map-frame">
+          <iframe id="map-frame" title="Google Maps" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <section class="route-panel" aria-labelledby="route-heading">
+          <div class="route-top"><h3 id="route-heading">Directions</h3><span id="gps-state" class="gps-state" role="status"></span></div>
+          <div class="route-form">
+            <div class="start-group"><label for="origin">Starting point</label><div class="select-shell"><span data-icon="locate"></span><select id="origin"></select><span data-icon="chevron"></span></div></div>
+            <div class="mode-group"><span class="field-label" id="mode-label">Travel mode</span><div id="modes" class="modes" role="group" aria-labelledby="mode-label"></div></div>
+          </div>
+          <form id="address-form" class="address-form" hidden><label class="sr-only" for="address">Starting address</label><input type="text" id="address" placeholder="Street, station or hotel and city" autocomplete="off" maxlength="240" required><button type="submit" class="small-button">Apply</button></form>
+          <div class="route-status"><p id="route-status" aria-live="polite"></p><button type="button" id="retry" class="text-button" hidden>Retry GPS</button></div>
+          <div class="actions"><a id="directions" class="primary" target="_blank" rel="noopener noreferrer"><span data-icon="navigate"></span>Directions in Google Maps</a><a id="pin" class="pin-link" target="_blank" rel="noopener noreferrer"><span data-icon="pin"></span>Place pin</a></div>
+        </section>
+        <section class="itinerary" aria-labelledby="itinerary-label"><div class="itinerary-title"><span data-icon="clock"></span><h3 id="itinerary-label">In the itinerary</h3></div><span id="visit-time" class="visit-time"></span><p id="place-detail"></p></section>
+      </div>
+    </main>
+  </div>
+  <noscript><p class="script-note">Enable JavaScript to browse stops and use GPS. <a href="https://www.google.com/maps">Open Google Maps</a></p></noscript>
+</body>
+</html>

@@ -1,22 +1,34 @@
-# December 2026 Malaysia trip, recovery and completeness
+# December 2026 Malaysia trip · Recovery and completeness
 
-**Updated:** 22 November 2026
+Updated 22 November 2026. The wider holiday runs **15 December 2026 to 6 January 2027**. Version 3 recommends the 19–21 December KL and Port Dickson trip, with Friday 18 December available as an extra night. The independently proposed dates remain 23 December for Ipoh and 29 December for Taiping, including the pasar breakfast.
 
-## Now archived and GitHub-committed
-- Original user-pasted wishlist: 66 distinct named places/food entries (the source repeated the list twice).
-- Additional guide-derived or earlier-planning options: 27 rows, for a searchable 93-row catalogue.
-- Version 1 and Version 2 rebuilt 22-page guides: day schedules, costs, full text transcriptions, source links, and image-credit descriptions from extracted pages.
-- Original older planning summary preserved intact separately, including its superseded routes and budgets.
-- Two-week-plus wider holiday window: 15 December 2026 through 6 January 2027.
-- Main trip: 19–21 December. Separate Ipoh: 23 December, proposed; Taiping: 29 December, proposed.
-- Taiping pasar breakfast preserved in **both** versions.
-- A comparison of the five-day budgets, and extracted values from the original two-tab XLSX.
-- 47 researched reference links, Google Maps routes and place search links.
-- Original files linked from ChatGPT Library with SHA-256 fingerprints.
+## Version 3
 
-## Not recovered / not GitHub binary-committed
-- An earlier session reported **43 researched records** and **78 wishlist records**. Those exact datasets were not available. Do not claim this 93-row derived catalogue is a byte-for-byte replacement for those reported records.
-- PDF and XLSX original binary files remain in ChatGPT Library. Their text/value transcriptions have been committed to GitHub, not their PDF pages as actual PDF files or the XLSX workbook itself.
-- No bookings, venue holiday hours, hotel quotations, real-time route durations or new source checks have been confirmed.
+- [Day-by-day plan](plans/Version_3_Rail_and_Coast_2026-11-22.md) covers both outbound trains, both KL days, one same-day coastal rental, the Monday evening train, and fallback times.
+- [Group and per-person costs](budgets/Version_3_2026-11-22.md) distinguish quoted prices, allowances, conditional alternatives and the refundable deposit. The Saturday start totals RM1,998.70 for three, the Friday start RM2,189.00.
+- [Map and research index](sources/Version_3_maps_and_research_2026-11-22.md) groups the 77 distinct URLs in both full reports, including map directions, named search queries, dated offers, weather sources and traveller reviews. The source offers and seat counts were observed on 22 November and can change.
+- [Location and food catalogue](location%20and%20food/catalog.csv) now contains 128 rows, comprising the 66 original entries, 27 derived from earlier reports and notes, and 35 new Version 3 records. Version 3 notes or statuses were added to 25 existing entries. Earlier names and decisions remain alongside the new ones.
 
-See [original files and SHA-256](sources/original-files-and-integrity-2026-11-22.md), [plans](plans/Version_1_Coast_First_2026-11-22.md), [catalog](location%20and%20food/catalog.csv), and [saving instructions](AGENTS.md).
+### Full Version 3 files
+
+The editable report and designed PDF use the same 77 distinct URL targets. The hashes below identify the reviewed source binaries.
+
+| Deliverable | SHA-256 |
+|---|---|
+| [Editable Word report](plans/Version_3/Malaysia_Trip_Version_3_Editable.docx) | `6886bc7992f0441a720a04868f16048ec408c4f99af0bfbaaf58daa86fe2ab4f` |
+| [Twelve-page PDF report](plans/Version_3/Malaysia_Trip_Version_3.pdf) | `57853cfbe96010e33c2554308642bb7bd8029140f764f36f43a020583d8b9a5e` |
+
+## Earlier archive
+
+- The user-pasted wishlist repeated the same list twice. Its [original 66 distinct entries](location%20and%20food/original-wishlist-2026-11-22.md) and the additional 27 guide or earlier-planning entries formed the original 93-row catalogue. The [location archive guide](location%20and%20food/README.md) explains the count and historical aliases.
+- The [Version 1 coast-first guide](plans/Version_1_Coast_First_2026-11-22.md) and [Version 2 city-first guide](plans/Version_2_City_First_2026-11-22.md) each had 22 pages with day schedules, cost estimates and image credits. Their [Version 1 text](plans/transcripts/3_Idiot_Travel_Planning_Version_1_full_text.txt) and [Version 2 text](plans/transcripts/3_Idiot_Travel_Planning_Version_2_full_text.txt) remain available.
+- The [older planning summary](plans/archive/previous-report-text-original_2026-11-22.md) preserves the superseded routes and budgets. The [five-day budget comparison](budgets/2026-11-22-comparison.md) preserves the original two-tab XLSX inputs and linked workbook, including the separately proposed Ipoh and Taiping outings.
+- The earlier source archive contains [47 research references](sources/reference-links-from-reports-2026-11-22.md), [saved map routes and place searches](sources/google-maps-routes-and-searches-2026-11-22.md), and [original Library links and SHA-256 values](sources/original-files-and-integrity-2026-11-22.md).
+
+## Remaining limits
+
+The two earlier original PDF binaries and their XLSX remain in ChatGPT Library. The private archive preserves their text or values and the source links. A prior session mentioned 43 researched records and 78 wishlist records. Those exact datasets could not be recovered. The catalogue here records its own traceable sources.
+
+No bookings or payments have been made. Version 3 includes dated hostel and rental offers, a seat-inventory snapshot and map readings. Recheck live fares, availability, taxes, special handovers, venue holiday hours and school-holiday traffic. The research date was outside the seven-day weather forecast window for 19–21 December. Check MET Malaysia from 15 December and check warnings immediately before heading to the coast.
+
+[Repository saving instructions](AGENTS.md) · [Change log](CHANGELOG.md)

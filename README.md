@@ -2,7 +2,22 @@
 
 Private permanent archive for **15 December 2026 to 6 January 2027**, including **planned and unused** attractions, food, hotels, sources, and every historical itinerary version.
 
-## Read the current five-day plans
+## Open the trip on your phone
+
+[**Open the live map**](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/) · [Editable Word itinerary](plans/Version_3/Malaysia_Trip_Version_3_Editable.docx) · [PDF itinerary](plans/Version_3/Malaysia_Trip_Version_3.pdf)
+
+The map works for anyone with the link. Tap **Choose a stop** on a phone, allow location access, and select Walk, Drive or Transit. You can also start from another trip stop or an address. The page and Google Maps need an internet connection. Save the PDF on your phone for offline reading.
+
+## Version 3 · Direct trains and a Sunday rental car
+
+For three friends, 19–21 December, with an optional Friday 18 December start. Butterworth → Kuala Lumpur → Port Dickson → Kuala Lumpur → Butterworth.
+
+- [Day-by-day itinerary](plans/Version_3_Rail_and_Coast_2026-11-22.md) and [budget comparison](budgets/Version_3_2026-11-22.md).
+- [Map links, individual place searches and research sources](sources/Version_3_maps_and_research_2026-11-22.md). Both full reports have linked cover and closing map pages.
+- [Version 3 and phone map discussion](plans/discussions/2026-11-22-version-3-and-map.md), [earlier itinerary discussion](plans/discussions/2026-11-22-earlier-itinerary.md) and [GitHub archive discussion](plans/discussions/2026-11-22-github-trip-archive.md).
+- [Website source and stop directory](website/README.md).
+
+## Earlier five-day plans
 - [**Version 1: Coast first**](plans/Version_1_Coast_First_2026-11-22.md), Penang → Port Dickson → KL → Sunway → Klang → Penang, 19–21 Dec.
 - [**Version 2: City first**](plans/Version_2_City_First_2026-11-22.md), Penang → KL → Sunway → Port Dickson → Klang → Penang, 19–21 Dec.
 - Both include **Ipoh on 23 Dec** and **Taiping on 29 Dec** as proposed separate day trips. Taiping starts with a pasar breakfast.
@@ -10,7 +25,7 @@ Private permanent archive for **15 December 2026 to 6 January 2027**, including 
 
 ## Find every place and food idea
 - [Original wishlist (66 named entries)](location%20and%20food/original-wishlist-2026-11-22.md), including **unused** suggestions and the original notes.
-- [Searchable catalogue, 93 archived rows](location%20and%20food/catalog.csv), incorporating 27 guide/previous-plan entries alongside the original 66.
+- [Searchable catalogue, 128 archived rows](location%20and%20food/catalog.csv), including 93 historical rows and 35 places, foods or alternatives added for Version 3.
 - [Additional guide-derived locations, foods and hotels](location%20and%20food/guide-derived-places-food-2026-11-22.md).
 - [Location and food folder instructions](location%20and%20food/README.md).
 
@@ -23,4 +38,4 @@ Private permanent archive for **15 December 2026 to 6 January 2027**, including 
 ## Future updates
 **Read [AGENTS.md](AGENTS.md) first** before every save. Never delete older plans or rejected ideas. Mark when an option is unused or superseded, and verify GitHub writes. [Change log](CHANGELOG.md) | [Recovery/completeness status](TRIP_RECOVERY_STATUS.md).
 
-**Important:** The original binary PDFs and XLSX remain in ChatGPT Library. GitHub contains their full text/value transcriptions and links, not the original binary files. The original prior-session claim of 43 researched records and 78 wishlist records was not independently recoverable; the 93 rows here were built from the presently accessible sources.
+**Versions 1 and 2:** The original binary PDFs and XLSX remain in ChatGPT Library. GitHub contains their full text/value transcriptions and links, not the original binary files. The original prior-session claim of 43 researched records and 78 wishlist records was not independently recoverable; the 93 rows here were built from the presently accessible sources.

@@ -3,6 +3,10 @@
 Repository: https://github.com/JustinMars999/december-malaysia-trips
 Purpose: Keep the complete history of our December 2026 Malaysia holiday, **including every place and food discussed, even if never used**.
 
+## Starting a future planning session
+
+For this Malaysia holiday, use this GitHub repository as the starting point every time, from any device. Open the root README and this instruction file, then read the latest dated itinerary and discussion, the budget, and the earlier documents relevant to the requested change. Start with Version 3 until a newer itinerary is recorded. The published phone map is linked in the README. Keep the planning history, reports, budgets and chat archive in this private repository. Only the travel map is public by the user's choice.
+
 ## What to do whenever the user says "save this" or "save today's trip discussion"
 1. Read `README.md`, `AGENTS.md`, `location and food/catalog.csv`, the relevant plans and `CHANGELOG.md`.
 2. Identify new places, dishes, restaurants, attractions, hotels, routes, dates, budget assumptions and user preferences. Save them to a relevant folder.

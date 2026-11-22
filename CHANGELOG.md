@@ -1,5 +1,12 @@
 # GitHub travel archive change log
 
+## 2026-11-22, Version 3 and the phone map
+
+- Saved the editable Word report and matching 12-page PDF under `plans/Version_3/`, the timetable in `plans/`, the cost comparison in `budgets/`, and the original map/research links in `sources/`.
+- Preserved the available user and assistant trip discussions in three chronological records under `plans/discussions/`, including why the group chose direct ETS, the Friday option and the requested phone GPS behavior.
+- Published the [phone map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/) for 39 Version 3 stops and saved its source under `website/`. Each visitor decides whether to share their own location with Maps. The source archive does not contain visitor coordinates.
+- Preserved the 93 existing catalogue rows, annotated 25 with Version 3 decisions and added 35 entries for a total of 128. Recorded the GitHub-first planning preference in `AGENTS.md`.
+
 ## 2026-11-22, completed archive pass
 - Confirmed private repository `JustinMars999/december-malaysia-trips` and its `main` branch.
 - Created and refined permanent `AGENTS.md` instructions for future saves.
