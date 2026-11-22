@@ -7,7 +7,7 @@ Purpose: Keep the complete history of our December 2026 Malaysia holiday, **incl
 
 For this Malaysia holiday, use this GitHub repository as the starting point every time, from any device. Open the root README and this instruction file, then read the latest dated itinerary and discussion, the budget, and the earlier documents relevant to the requested change. Start with Version 3 until a newer itinerary is recorded. The published phone map is linked in the README. Keep the planning history, reports, budgets and chat archive in this private repository. Only the travel map is public by the user's choice.
 
-Before planning around a stop, read the [current visible map stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops). The owner may have added, removed or restored places from a phone since the last report. If the live service is unavailable, use the [latest successful private snapshot](website/snapshots/current-stops.json), state its revision and that it may lag, and keep the [original 39-stop Version 3 list](website/dist/stops.json) as historical evidence. An empty live list is a valid decision. Keep older reports, catalogue entries and the seed when a stop leaves the map.
+Before planning around a stop, read the [current visible map stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops). The owner and invited friends may have added places from their phones since the last report. The owner can also remove or restore places. If the live service is unavailable, use the [latest successful private snapshot](website/snapshots/current-stops.json), state its revision and that it may lag, and keep the [original 39-stop Version 3 list](website/dist/stops.json) as historical evidence. An empty live list is a valid decision. Keep older reports, catalogue entries and the seed when a stop leaves the map.
 
 ## What to do whenever the user says "save this" or "save today's trip discussion"
 1. Read `README.md`, `AGENTS.md`, `location and food/catalog.csv`, the relevant plans and `CHANGELOG.md`.
@@ -28,7 +28,7 @@ Before planning around a stop, read the [current visible map stops](https://butt
 - `location and food/`: complete wishlist, location catalog and researched/unused choices
 - `budgets/`: editable budget links, comparisons and snapshots
 - `sources/`: original file links, source references, map searches and integrity notes
-- `website/snapshots/current-stops.json`: latest archived public list with its cloud revision. Read its Git history for earlier snapshots. The site owner's **Manage stops** editor changes the live list.
+- `website/snapshots/current-stops.json`: latest archived public list with its cloud revision. Read its Git history for earlier snapshots. The owner and friends the owner allows can add places through **Manage stops**.
 
 ## What to say after saving
 Give the new GitHub file/commit links, a short count of what changed, and any unresolved source or file limitations. Never claim to have recovered the exact earlier 43-record / 78-record dataset unless those original records are actually available.

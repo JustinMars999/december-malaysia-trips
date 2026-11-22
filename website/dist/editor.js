@@ -46,6 +46,11 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
   const access = $('editor-access');
   const status = $('editor-status');
   let allowed = false;
+  let owner = false;
+  let activeAction = 'add';
+  let friends = null;
+  let friendsEpoch = 0;
+  let friendsBusy = '';
   let removed = [];
   let review = null;
   let saving = false;
@@ -61,7 +66,124 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
 
   function controls() {
     $('editor-fields').disabled = !allowed || Boolean(pending) || saving;
-    $('editor-save-retry').hidden = !allowed || !pending || saving;
+    $('editor-save-retry').hidden = !canRun(pending) || saving;
+  }
+
+  function canRun(operation) {
+    return Boolean(operation && allowed && (operation.action === 'add' || owner));
+  }
+
+  function friendMessage(text, tone = 'ok') {
+    const note = $('friend-status');
+    note.textContent = text;
+    note.hidden = !text;
+    note.dataset.tone = tone;
+  }
+
+  function clearFriends() {
+    friendsEpoch++;
+    friendsBusy = '';
+    friends = null;
+    $('friend-list').replaceChildren();
+    $('friends-empty').hidden = true;
+    $('friend-reload').hidden = true;
+    $('friend-email').value = '';
+    $('friend-share-url').value = '';
+    $('friend-copy-status').textContent = '';
+    friendMessage('');
+  }
+
+  function friendsVisible() {
+    return dialog.open && owner && activeAction === 'friends';
+  }
+
+  function friendControls() {
+    const writing = friendsBusy === 'write';
+    $('friend-grant').disabled = writing;
+    $('friend-email').disabled = writing;
+    $('friend-reload').disabled = Boolean(friendsBusy);
+    for (const button of $('friend-list').querySelectorAll('button')) button.disabled = writing;
+  }
+
+  function renderFriends(emails) {
+    if (friends && emails.length === friends.length && emails.every((email, i) => email === friends[i])) return;
+    friends = emails;
+    const list = $('friend-list');
+    list.replaceChildren();
+    for (const email of friends) {
+      const row = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = email;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'small-button';
+      button.textContent = 'Revoke';
+      button.setAttribute('aria-label', 'Revoke access for ' + email);
+      button.addEventListener('click', () => requestFriends({ action: 'revoke', email }));
+      row.append(label, button);
+      list.append(row);
+    }
+    $('friends-empty').hidden = friends.length > 0;
+  }
+
+  async function requestFriends(change, verify) {
+    if (!friendsVisible() || friendsBusy === 'write' || (friendsBusy && !change)) return;
+    const sequence = ++friendsEpoch;
+    friendsBusy = change ? 'write' : 'read';
+    friendControls();
+    const current = () => sequence === friendsEpoch && friendsVisible();
+    let recheck;
+    if (change) friendMessage('Updating friend access…');
+    else if (verify || !friends) friendMessage(verify ? 'Checking the change against the friend list…' : 'Loading friends…');
+    try {
+      const options = { cache: 'no-store', credentials: 'same-origin' };
+      if (change) Object.assign(options, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change) });
+      const response = await fetch('/api/editor/friends', options);
+      const data = await response.json().catch(() => null);
+      if (!current()) return;
+      if (response.status === 401 || response.status === 403) {
+        invalidateAccessRead();
+        lockEditor();
+        access.textContent = 'Checking editing access…';
+        refreshAccess();
+        return;
+      }
+      if (change && response.status >= 400 && response.status < 500 && ![408, 425, 429].includes(response.status)) {
+        friendMessage(data?.error || 'The access change could not be saved. Check the email and try again.', 'error');
+        return;
+      }
+      if (!response.ok || !Array.isArray(data?.friends) || !data.friends.every(email => typeof email === 'string')) throw new Error('Friend list unavailable');
+      const firstList = !friends;
+      renderFriends(data.friends);
+      $('friend-reload').hidden = true;
+      const requested = change || verify;
+      if (requested) {
+        const granted = requested.action === 'grant';
+        if (data.friends.includes(requested.email) === granted) {
+          if (granted) $('friend-email').value = '';
+          friendMessage(granted ? requested.email + ' can now add stops.' : 'Access revoked for ' + requested.email + '.');
+        } else {
+          friendMessage('The friend list has not changed as requested. Review the email and try again.', 'error');
+        }
+      } else if (firstList) friendMessage('');
+    } catch {
+      if (!current()) return;
+      friends = null;
+      $('friend-list').replaceChildren();
+      $('friends-empty').hidden = true;
+      if (change) recheck = change;
+      else {
+        friendMessage(verify ? 'The access change could not be confirmed. Refresh the friend list to check it.'
+          : 'The friend list could not load. Try again when you’re connected.', 'error');
+        $('friend-reload').hidden = false;
+      }
+    } finally {
+      if (current()) {
+        friendsBusy = '';
+        friendControls();
+        if (recheck) requestFriends(null, recheck);
+      }
+    }
   }
 
   function cancelReview() {
@@ -71,7 +193,7 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
   }
 
   function syncStops(preferMapStop = false) {
-    if (!allowed) return;
+    if (!owner) return;
     const active = getStops();
     const activeSelect = $('remove-id');
     const removedSelect = $('restore-id');
@@ -89,19 +211,29 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
   }
 
   function showAction(action) {
+    if (action !== 'add' && !owner) return;
+    if (activeAction === 'friends' && action !== 'friends') clearFriends();
+    activeAction = action;
     for (const button of $('editor-actions').querySelectorAll('button')) {
       const current = button.dataset.action === action;
       button.setAttribute('aria-pressed', String(current));
       $(button.dataset.action + '-panel').hidden = !current;
     }
+    $('editor-fields').hidden = action === 'friends';
     cancelReview();
     if (action === 'remove') syncStops(true);
+    if (action === 'friends') {
+      $('friend-share-url').value = new URL('/?manage=1', window.location.href).href;
+      requestFriends();
+    }
   }
 
   function lockEditor() {
     allowed = false;
+    owner = false;
     removed = [];
-    cancelReview();
+    showAction('add');
+    $('editor-actions').hidden = true;
     $('remove-id').replaceChildren();
     $('restore-id').replaceChildren();
     $('editor-tools').hidden = true;
@@ -120,25 +252,37 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
         const response = await fetch('/api/editor', { cache: 'no-store', credentials: 'same-origin' });
         if (!response.ok) throw new Error('Access unavailable');
         const result = await response.json();
-        if (typeof result.signedIn !== 'boolean' || typeof result.canEdit !== 'boolean') throw new Error('Access unavailable');
+        if (typeof result.signedIn !== 'boolean' || typeof result.canEdit !== 'boolean' || typeof result.canAdd !== 'boolean') throw new Error('Access unavailable');
         if (sequence !== accessEpoch || !dialog.open) return;
-        if (!result.signedIn || !result.canEdit) {
+        if (!result.signedIn || !result.canAdd) {
           lockEditor();
-          access.textContent = result.signedIn ? 'Only the trip owner can change the shared stops.'
-            : 'Sign in with the trip owner’s ChatGPT account to change the shared stops.';
+          message('');
+          if (result.signedIn && pending) setPending(null);
+          access.textContent = result.signedIn ? 'To add stops, ask the trip owner to allow your ChatGPT sign-in email.'
+            : 'Sign in with ChatGPT to add stops. Ask the trip owner to allow the email you use to sign in.';
           $('editor-signin').hidden = result.signedIn;
           return;
         }
-        if (!Array.isArray(result.removed)) throw new Error('Removed stops unavailable');
+        if (result.canEdit && !Array.isArray(result.removed)) throw new Error('Removed stops unavailable');
         const firstAccess = !allowed;
+        const changedRole = allowed && owner !== result.canEdit;
+        if (changedRole) {
+          lockEditor();
+          message('');
+        }
         allowed = true;
-        removed = result.removed;
+        owner = result.canEdit;
+        removed = owner ? result.removed : [];
+        if (pending && !canRun(pending)) setPending(null);
         access.hidden = true;
         $('editor-access-retry').hidden = true;
         $('editor-signin').hidden = true;
         $('editor-tools').hidden = false;
-        if (firstAccess && pending) message('A save still needs confirmation. Retry it to check the shared map.', 'error');
-        syncStops(firstAccess);
+        $('editor-actions').hidden = !owner;
+        if ((firstAccess || changedRole) && pending) message('A save still needs confirmation. Retry it to check the shared map.', 'error');
+        syncStops(firstAccess || changedRole);
+        controls();
+        if (friendsVisible()) requestFriends();
       } catch {
         if (sequence !== accessEpoch || !dialog.open) return;
         lockEditor();
@@ -175,7 +319,7 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
   }
 
   async function savePending() {
-    if (!allowed || saving || !pending) return;
+    if (!canRun(pending) || saving) return;
     const operation = pending;
     saving = true;
     invalidateAccessRead();
@@ -204,10 +348,10 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
         }
         return;
       }
-      if (!result || !Array.isArray(result.removed)) throw new Error('Save unconfirmed');
+      if (!result || (owner && !Array.isArray(result.removed))) throw new Error('Save unconfirmed');
       const preferred = operation.action === 'add' ? operation.stop.id : operation.action === 'restore' ? operation.id : undefined;
       const current = applySnapshot(result, preferred);
-      if (current) removed = result.removed;
+      if (current) removed = owner ? result.removed : [];
       else checkAccess = true;
       setPending(null);
       cancelReview();
@@ -225,7 +369,7 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
   }
 
   function queue(operation) {
-    if (!allowed || pending || saving) return;
+    if (!canRun(operation) || pending || saving) return;
     setPending(operation);
     savePending();
   }
@@ -243,6 +387,28 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
   for (const button of $('editor-actions').querySelectorAll('button')) {
     button.addEventListener('click', () => showAction(button.dataset.action));
   }
+  $('friend-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const field = $('friend-email');
+    if (!friendsVisible() || !field.reportValidity()) return;
+    requestFriends({ action: 'grant', email: field.value.trim().toLowerCase() });
+  });
+  $('friend-reload').addEventListener('click', () => requestFriends());
+  $('friend-share-url').addEventListener('focus', event => event.target.select());
+  $('friend-copy').addEventListener('click', async () => {
+    if (!friendsVisible()) return;
+    const field = $('friend-share-url');
+    const url = field.value;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (friendsVisible()) $('friend-copy-status').textContent = 'Map link copied.';
+    } catch {
+      if (!friendsVisible()) return;
+      field.focus();
+      field.select();
+      $('friend-copy-status').textContent = 'Link selected. Use Copy on your device.';
+    }
+  });
   for (const id of ['new-name', 'new-query']) {
     $(id).addEventListener('input', () => $(id).setCustomValidity(''));
   }
@@ -271,7 +437,7 @@ export function setupEditor({ getStops, getSelected, applySnapshot, refreshStops
   $('remove-id').addEventListener('change', cancelReview);
   $('review-remove').addEventListener('click', () => {
     const picked = getStops().find(stop => stop.id === $('remove-id').value);
-    if (!allowed || !picked) return;
+    if (!owner || !picked) return;
     review = { id: picked.id, version: picked.version };
     $('remove-question').textContent = 'Remove “' + picked.name + '” from the shared map?';
     $('remove-review').hidden = false;

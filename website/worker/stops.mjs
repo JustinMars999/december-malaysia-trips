@@ -3,6 +3,8 @@ const KINDS = new Set(['Visit', 'Food', 'Travel', 'Stay']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const BODY_LIMIT = 16_384;
 const EXPORT_PAGE = 250;
+const FRIEND_ACCESS = 'SELECT 1 AS granted FROM trip_stop_friends WHERE email = ?1';
+const FRIENDS = 'SELECT email FROM trip_stop_friends ORDER BY email';
 
 const CURRENT = `
   WITH heads AS (
@@ -22,6 +24,7 @@ const INSERT_EVENT = `
 `;
 const ADD = `${INSERT_EVENT}
   WHERE NOT EXISTS (SELECT 1 FROM trip_stop_events WHERE stop_id = ?2)
+    AND (?7 = 1 OR EXISTS (SELECT 1 FROM trip_stop_friends WHERE email = ?8))
   ON CONFLICT DO NOTHING
 `;
 const CHANGE = `
@@ -53,14 +56,59 @@ function json(data, status = 200, headers = {}) {
 
 function identity(request, env) {
   const signedIn = Boolean(request.headers.get('oai-authenticated-user-id')?.trim());
-  const email = request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase();
+  const email = request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase() || '';
   const owner = env.TRIP_EDITOR_EMAIL?.trim().toLowerCase();
-  return { signedIn, canEdit: Boolean(signedIn && owner && email === owner) };
+  return { signedIn, email, canEdit: Boolean(signedIn && owner && email === owner) };
 }
 
 function requireOwner(actor) {
   if (!actor.signedIn) throw new RequestError(401, 'Sign in to manage trip stops.');
   if (!actor.canEdit) throw new RequestError(403, 'Only the trip owner can manage stops.');
+}
+
+async function canAdd(db, actor) {
+  if (actor.canEdit) return true;
+  if (!actor.signedIn || !actor.email) return false;
+  const match = await db.prepare(FRIEND_ACCESS).bind(actor.email).all();
+  return match.results.length > 0;
+}
+
+function friendEmail(value) {
+  if (typeof value !== 'string') return '';
+  const email = value.trim().toLowerCase();
+  const [local, domain, extra] = email.split('@');
+  if (email.length > 254 || !domain || extra !== undefined || local.length > 64) return '';
+  // Keep dots and +tags intact so an invitation matches the exact sign-in address.
+  const atom = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+$/;
+  const label = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+  if (!local.split('.').every(part => atom.test(part)) || !domain.includes('.') ||
+      !domain.split('.').every(part => label.test(part))) return '';
+  return email;
+}
+
+async function manageFriends(request, url, db, actor) {
+  requireOwner(actor);
+  const list = db.prepare(FRIENDS);
+  if (request.method === 'GET') return json({ friends: (await list.all()).results.map(row => row.email) });
+  if (request.method !== 'POST') return json({ error: 'This method is unavailable.' }, 405, { Allow: 'GET, POST' });
+
+  const change = await readJson(request, url.origin);
+  const email = friendEmail(change?.email);
+  if (!email) throw new RequestError(400, 'Enter the email address your friend uses to sign in to ChatGPT.');
+  let write;
+  switch (change.action) {
+    case 'grant':
+      if (email === actor.email) throw new RequestError(400, 'The trip owner already has access.');
+      write = db.prepare('INSERT INTO trip_stop_friends (email) VALUES (?1) ON CONFLICT (email) DO NOTHING');
+      break;
+    case 'revoke':
+      write = db.prepare('DELETE FROM trip_stop_friends WHERE email = ?1');
+      break;
+    default:
+      throw new RequestError(400, 'Choose grant or revoke.');
+  }
+  const [, updated] = await db.batch([write.bind(email), list]);
+  return json({ friends: updated.results.map(row => row.email) });
 }
 
 async function readJson(request, origin) {
@@ -157,24 +205,29 @@ function catalog(seed, rows) {
   return { stops, revision, removed };
 }
 
-async function mutate(db, seed, change) {
+async function mutate(db, seed, change, actor) {
   const { requestId, id, action, version, payload } = change;
   const values = [requestId, id, action, version, payload, Date.now()];
   const event = action === 'add'
-    ? db.prepare(ADD).bind(...values)
+    ? db.prepare(ADD).bind(...values, actor.canEdit ? 1 : 0, actor.email)
     : db.prepare(CHANGE).bind(...values, seed.some(stop => stop.id === id) ? 'seed' : 'missing');
-  // D1 executes the version check, write, retry check, and visible result in one transaction.
-  const [, received, current] = await db.batch([
+  const statements = [
     event,
     db.prepare('SELECT stop_id, action, version, stop_json FROM trip_stop_events WHERE request_id = ?1').bind(requestId),
     db.prepare(CURRENT),
-  ]);
+  ];
+  // Even a retry of an earlier save must still have an active grant in this transaction.
+  if (!actor.canEdit) statements.push(db.prepare(FRIEND_ACCESS).bind(actor.email));
+  const [, received, current, access] = await db.batch(statements);
+  if (!actor.canEdit && !access.results.length) throw new RequestError(403, 'You need a friend invitation to add a stop.');
   const receipt = received.results[0];
   if (!receipt) throw new RequestError(409, 'The stop has changed or is unavailable. Refresh the list and try again.');
   if (receipt.stop_id !== id || receipt.action !== action || receipt.version !== version || receipt.stop_json !== payload) {
     throw new RequestError(409, 'This request ID already belongs to a different change.');
   }
-  return catalog(seed, current.results);
+  const result = catalog(seed, current.results);
+  if (!actor.canEdit) result.removed = [];
+  return result;
 }
 
 async function exportHistory(url, db, seed) {
@@ -196,24 +249,29 @@ async function exportHistory(url, db, seed) {
 export async function handleStops(request, env, seed) {
   const url = new URL(request.url);
   const path = url.pathname;
-  if (!['/api/stops', '/api/editor', '/api/editor/export'].includes(path)) return json({ error: 'Unknown route.' }, 404);
+  if (!['/api/stops', '/api/editor', '/api/editor/export', '/api/editor/friends'].includes(path)) return json({ error: 'Unknown route.' }, 404);
   const actor = identity(request, env);
   try {
+    if (path === '/api/editor/friends') return await manageFriends(request, url, env.DB, actor);
     if (request.method === 'GET') {
-      if (path === '/api/editor' && !actor.canEdit) return json({ ...actor, removed: [] });
+      if (path === '/api/editor' && !actor.canEdit) {
+        return json({ signedIn: actor.signedIn, canEdit: false, canAdd: await canAdd(env.DB, actor), removed: [] });
+      }
       if (path === '/api/editor/export') {
         requireOwner(actor);
         return await exportHistory(url, env.DB, seed);
       }
       const { stops, revision, removed } = catalog(seed, (await env.DB.prepare(CURRENT).all()).results);
-      return json(path === '/api/editor' ? { ...actor, removed } : { stops, revision });
+      return json(path === '/api/editor' ? { signedIn: true, canEdit: true, canAdd: true, removed } : { stops, revision });
     }
     if (request.method !== 'POST' || path !== '/api/stops') {
       return json({ error: 'This method is unavailable.' }, 405, { Allow: path === '/api/stops' ? 'GET, POST' : 'GET' });
     }
-    requireOwner(actor);
-    const change = readChange(await readJson(request, url.origin), seed);
-    return json(await mutate(env.DB, seed, change));
+    if (!actor.signedIn) throw new RequestError(401, 'Sign in to manage trip stops.');
+    if (!await canAdd(env.DB, actor)) throw new RequestError(403, 'You need a friend invitation to add a stop.');
+    const body = await readJson(request, url.origin);
+    if (!actor.canEdit && body?.action !== 'add') throw new RequestError(403, 'Only the trip owner can remove or restore stops.');
+    return json(await mutate(env.DB, seed, readChange(body, seed), actor));
   } catch (error) {
     if (error instanceof RequestError) return json({ error: error.message }, error.status);
     return json({ error: 'The stop list is temporarily unavailable. Please try again.' }, 503);

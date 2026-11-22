@@ -12,3 +12,7 @@ export const stopEvents = sqliteTable('trip_stop_events', {
   uniqueIndex('trip_stop_events_request').on(table.requestId),
   uniqueIndex('trip_stop_events_version').on(table.stopId, table.version),
 ]);
+
+export const stopFriends = sqliteTable('trip_stop_friends', {
+  email: text('email').primaryKey().notNull(),
+});

@@ -1,5 +1,10 @@
 # GitHub travel archive change log
 
+## 2026-11-22, friends can add places from their phones
+
+- Added a **Friends** tab where the owner grants or withdraws permission using the email a friend uses for ChatGPT. Each allowed friend can add a place through the [shared editor](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1).
+- Recorded how to share the link in the [phone guide](website/README.md). The owner manages the guest list, removal and restoration. Public map visitors can see the places that friends add.
+
 ## 2026-11-22, phone editing and shared stop snapshots
 
 - Added an owner sign-in to the shared map. **Manage stops** lets the owner add, remove and restore places on a phone. Friends use the same public link for directions, and a confirmed change is saved in the hosted database.

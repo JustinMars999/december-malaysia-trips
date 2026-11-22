@@ -8,12 +8,20 @@ The map needs a data connection. The [private PDF](../plans/Version_3/Malaysia_T
 
 ## Change a stop from your phone
 
-1. Open **Manage stops**. If prompted, select **Sign in with ChatGPT** and use the account registered as the site owner. Friends can view the map and directions without signing in.
+1. Open [Manage stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1). If prompted, select **Sign in with ChatGPT**. The trip owner and friends the owner has allowed can add a place.
 2. To add a place, select **Add**. Enter the stop name and its Google Maps search or street address, including the branch and city. Choose the trip day and type, add an optional visit time or note, then tap **Save stop**.
-3. To take a place off the shared map, select **Remove**, pick the active stop, tap **Remove stop…** and confirm with **Confirm removal**.
-4. To bring it back, select **Restore**, choose the removed stop and tap **Restore stop**. This uses its existing stop ID, so a previously shared link can open the restored stop.
+3. As the owner, select **Remove**, pick the active stop, tap **Remove stop…** and confirm with **Confirm removal** to take a place off the shared map.
+4. As the owner, select **Restore**, choose the removed stop and tap **Restore stop** to bring it back. A previously shared link can then open the restored stop.
 
 Once the site confirms success, the change is stored in the hosted trip database and friends can refresh the map to see it. A phone change does not require a laptop, GitHub access or a new site deployment.
+
+## Let a friend add places
+
+1. As the owner, open **Manage stops → Friends**. Enter the exact email your friend uses to sign in to ChatGPT and tap **Allow friend**.
+2. Tap **Copy link** and send the [Manage stops link](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1) in your group chat. They sign in with their own account, enter a place and tap **Save stop**. If they already have the editor open, they can refresh it.
+3. To withdraw access, return to **Friends** and tap **Revoke** beside their email. The places they already added stay on the map.
+
+Only the owner can see or change the friend list, remove stops or restore them. Anyone with the map link can still view places and get directions without signing in.
 
 ## Find the latest list or recover an older stop
 
@@ -32,7 +40,7 @@ While signed in, the owner can also open the [hosted history export](https://but
 ## Maintain the website source
 
 - The [site entry](dist/index.html), [interface](dist/trip.js), [route links](dist/routes.js), [styles](dist/map.css) and [icon](dist/compass.svg) belong to the browser interface.
-- The [server entry](worker/index.mjs) serves the public list and owner editing API. The project uses a hosted D1 database bound as `DB`. The [database migrations](drizzle/) and [hosting manifest](.openai/hosting.json) accompany the [build script](scripts/build.mjs). The registered owner account is configured privately in hosting.
+- The [server entry](worker/index.mjs) serves the public stops and checks each editing request. The project uses a hosted D1 database bound as `DB`. Friend permissions live in that database. The daily GitHub snapshot contains the shared stops. The [database migrations](drizzle/) and [hosting manifest](.openai/hosting.json) accompany the [build script](scripts/build.mjs). The registered owner account is configured privately in hosting.
 - To build the site from its private source, open the `website/` directory and run `npm ci`, then `npm run build`. Publish the site project when changing its code. Use HTTPS or localhost for browser GPS. Each deployment should keep the hosted database and its existing stop history.
 
 [Google Maps navigation URLs](https://developers.google.com/maps/documentation/urls/get-started) · [Browser geolocation permissions](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition)

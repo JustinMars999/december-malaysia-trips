@@ -67,13 +67,14 @@
       <div id="editor-tools" hidden>
         <p id="editor-status" class="editor-status" role="status" aria-live="polite" hidden></p>
         <button type="button" id="editor-save-retry" class="small-button save-retry" hidden>Retry save</button>
-        <fieldset id="editor-fields">
-          <legend class="sr-only">Shared trip stops</legend>
-          <div id="editor-actions" class="editor-actions" role="group" aria-label="Manage stops">
+        <div id="editor-actions" class="editor-actions" role="group" aria-label="Manage stops and friends" hidden>
             <button type="button" data-action="add" aria-controls="add-panel" aria-pressed="true">Add</button>
             <button type="button" data-action="remove" aria-controls="remove-panel" aria-pressed="false">Remove</button>
             <button type="button" data-action="restore" aria-controls="restore-panel" aria-pressed="false">Restore</button>
-          </div>
+            <button type="button" data-action="friends" aria-controls="friends-panel" aria-pressed="false">Friends</button>
+        </div>
+        <fieldset id="editor-fields">
+          <legend class="sr-only">Shared trip stops</legend>
           <section id="add-panel" aria-labelledby="add-title">
             <h3 id="add-title">Add a stop</h3>
             <form id="add-stop-form" class="editor-form">
@@ -107,6 +108,27 @@
             </div>
           </section>
         </fieldset>
+        <section id="friends-panel" aria-labelledby="friends-title" hidden>
+          <h3 id="friends-title">Friends who can add stops</h3>
+          <p class="editor-hint">Allow a friend’s ChatGPT sign-in email so they can add places to this map. You manage removals and access.</p>
+          <form id="friend-form" class="editor-form">
+            <label for="friend-email">Friend’s ChatGPT email</label>
+            <input id="friend-email" name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="friend@example.com">
+            <button type="submit" id="friend-grant" class="primary editor-submit">Allow friend</button>
+          </form>
+          <p id="friend-status" class="editor-status" role="status" aria-live="polite" hidden></p>
+          <button type="button" id="friend-reload" class="small-button" hidden>Refresh friend list</button>
+          <h4>Friends with access</h4>
+          <p id="friends-empty" class="editor-hint" hidden>No friends have access yet.</p>
+          <ul id="friend-list" class="friend-list" aria-label="Friends with access"></ul>
+          <div class="editor-form friend-share">
+            <label for="friend-share-url">Link for friends</label>
+            <input id="friend-share-url" type="url" readonly aria-describedby="friend-share-hint">
+            <p id="friend-share-hint" class="editor-hint">Send this link yourself. The site sends no invitation email.</p>
+            <button type="button" id="friend-copy" class="small-button editor-submit">Copy link</button>
+            <span id="friend-copy-status" class="editor-hint" role="status" aria-live="polite"></span>
+          </div>
+        </section>
       </div>
     </div>
   </dialog>

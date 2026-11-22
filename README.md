@@ -8,7 +8,7 @@ Private permanent archive for **15 December 2026 to 6 January 2027**, including 
 
 The map works for anyone with the link. Tap **Choose a stop** on a phone, allow location access, and select Walk, Drive or Transit. You can also start from another trip stop or an address. The page and Google Maps need an internet connection. Save the PDF on your phone for offline reading.
 
-To change the shared list from your phone, tap **Manage stops** and sign in with the trip owner's ChatGPT account. Use **Add** to save a place, **Remove** to take it off the map, or **Restore** to bring it back. Once the site confirms a change, friends can refresh the same link to see it. They can view the map and get directions without signing in. [Phone editing and recovery instructions](website/README.md)
+To let a friend add a place, open **Manage stops**, sign in as the trip owner, and open **Friends**. Enter the email they use for ChatGPT and tap **Allow friend**. Send them the [Manage stops link](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1). They can sign in on their phone, add a place and tap **Save stop**. Everyone can see it on the shared map after refreshing. The owner can also remove or restore stops and withdraw a friend's access. [Phone editing and recovery instructions](website/README.md)
 
 For the latest list, read the [live stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops). The private archive also keeps a [daily snapshot](website/snapshots/current-stops.json) and the [original 39 Version 3 stops](website/dist/stops.json). An edit saved on the phone can appear on the map before the next GitHub snapshot.
 

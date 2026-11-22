@@ -836,6 +836,9 @@ body:has(.editor-dialog[open]) {
 }
 
 .editor-actions {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.18rem;
   border:1px solid var(--line);
   border-radius:.5rem;
   padding:.2rem;
@@ -843,6 +846,8 @@ body:has(.editor-dialog[open]) {
 
 .editor-actions button {
   flex:1;
+  min-width:0;
+  padding:.35rem .18rem;
   min-height:2.75rem;
   border:0;
   border-radius:.36rem;
@@ -978,6 +983,56 @@ body:has(.editor-dialog[open]) {
 
 .save-retry {
   margin:0 0 .8rem;
+}
+
+#friends-panel h4 {
+  margin:1.15rem 0 .4rem;
+  font-size:1rem;
+}
+
+#friend-status {
+  margin:.85rem 0 .45rem;
+}
+
+.friend-list {
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.friend-list li {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:.55rem;
+  border-bottom:1px solid var(--line);
+  padding:.4rem 0;
+}
+
+.friend-list span {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+.friend-share {
+  margin-top:1rem;
+  border-top:1px solid var(--line);
+  padding-top:.65rem;
+}
+
+.friend-share .editor-submit {
+  margin-top:.2rem;
+}
+
+.friend-share input[readonly] {
+  color:var(--green);
+  background-color:var(--pale);
+}
+
+@media(max-width:390px) {
+  .editor-actions {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 }
 
 .editor-dialog button:disabled,.editor-dialog fieldset:disabled button {

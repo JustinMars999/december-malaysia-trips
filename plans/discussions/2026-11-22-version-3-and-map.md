@@ -213,3 +213,13 @@ The public map opened in a signed-out phone-style check, and I verified the driv
 ## Later update to the shared map
 
 The trip owner can now sign in with ChatGPT on a phone to add, remove or restore a stop. Friends keep using the same link. A successful save updates the hosted list immediately. Future planning sessions should check that list for changes made during the holiday. The first private recovery snapshot contains the 39 original stops at revision 0. Subsequent snapshots record the stops visible when the archive runs. [Live list](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops) · [Latest private snapshot](../../website/snapshots/current-stops.json) · [Phone instructions](../../website/README.md)
+
+## Friends adding their own stops
+
+**Justin**
+
+can my friends also use the manager stop to add in the location?
+
+**Update**
+
+The owner can allow each friend by entering their ChatGPT sign-in email under **Manage stops → Friends**. The friend opens the same editor on their phone, signs in and adds the place to the group map. The owner can withdraw access, remove stops and restore them. [Manage stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1) · [Phone instructions](../../website/README.md)
