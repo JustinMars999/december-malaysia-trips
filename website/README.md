@@ -2,14 +2,37 @@
 
 [Open the live map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/)
 
-The public map covers 39 food shops, sights, stations and stays in the Version 3 report. Tap **Choose a stop** on a phone or select a name from the list on a larger screen. The browser asks for location permission. A saved browser choice may apply on later visits. A granted position stays in page memory and is passed to Google Maps to draw directions. Each visitor supplies their own starting point. An address or another itinerary stop also works. Use **Directions in Google Maps** for navigation.
+The route began with the 39 food shops, sights, stations and stays in Version 3. Anyone with the link can view the stops that are on the map today. Tap **Choose a stop** on a phone or select a name on a larger screen. The browser asks for location permission and may remember a previous choice. A granted position stays in page memory and is passed to Google Maps to draw directions. Each visitor supplies their own starting point. An address or another trip stop also works. Use **Directions in Google Maps** for navigation.
 
 The map needs a data connection. The [private PDF](../plans/Version_3/Malaysia_Trip_Version_3.pdf) can be downloaded before the trip.
 
-## Edit the site
+## Change a stop from your phone
 
-- [Stop directory](dist/stops.json) includes the names, branch-specific Google Maps queries, dates, planned visit windows and guidance. Keep existing IDs so shared stop links continue to work.
-- [Site entry](dist/index.html), [interface](dist/trip.js), [route links](dist/routes.js), [styles](dist/map.css) and [icon](dist/compass.svg).
-- The Sites project identity and static directory are in [the hosting manifest](.openai/hosting.json). Serve `dist/` over HTTPS or localhost to use GPS. Publish website files from this directory after updates. The live deployment and this GitHub source copy are separate, so changes saved here need a site deployment.
+1. Open **Manage stops**. If prompted, select **Sign in with ChatGPT** and use the account registered as the site owner. Friends can view the map and directions without signing in.
+2. To add a place, select **Add**. Enter the stop name and its Google Maps search or street address, including the branch and city. Choose the trip day and type, add an optional visit time or note, then tap **Save stop**.
+3. To take a place off the shared map, select **Remove**, pick the active stop, tap **Remove stop…** and confirm with **Confirm removal**.
+4. To bring it back, select **Restore**, choose the removed stop and tap **Restore stop**. This uses its existing stop ID, so a previously shared link can open the restored stop.
+
+Once the site confirms success, the change is stored in the hosted trip database and friends can refresh the map to see it. A phone change does not require a laptop, GitHub access or a new site deployment.
+
+## Find the latest list or recover an older stop
+
+| Where to look | What it contains |
+|---|---|
+| [Live stop list](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops) | Currently visible stops and their revision. Check this first when planning. The site's `/stops.json` address also serves the active stop list for older clients. |
+| [Private snapshot](snapshots/current-stops.json) | The visible list at the last successful archive run. Use the file’s **History** on GitHub to find earlier snapshots. A day with several edits can have changes between two snapshots. |
+| [Original Version 3 stops](dist/stops.json) | The original 39 names, branch-specific map searches, visit windows and notes. This seed remains available when the live list changes. |
+
+The private [Archive live trip stops workflow](../.github/workflows/archive-trip-stops.yml) is scheduled daily at **00:17 Malaysia time** (16:17 UTC). It also runs when its workflow or snapshot script changes on `main`. To take a snapshot after an important change, open **Actions → Archive live trip stops → Run workflow** in this private repository and select `main`. A successful run creates a commit only if the revision or visible content changed. View the run in **Actions** to see whether a check succeeded or failed. The workflow reads the public map and never writes to the hosted trip database.
+
+For an accidentally removed place, use **Restore** on the live map. If a record ever needs reconstruction, find its name, map query, day and notes in a private snapshot and re-enter it through **Add**. Re-entering creates a new stop ID. GitHub snapshots capture the visible stops, including a valid empty list. They do not contain the owner's list of removed stops or visitors' GPS positions.
+
+While signed in, the owner can also open the [hosted history export](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/editor/export). It includes the original list, current and removed stops, and the recorded add, remove and restore events. If `nextAfter` contains a number, append `?after=` and that number to the export address to read the next page of events.
+
+## Maintain the website source
+
+- The [site entry](dist/index.html), [interface](dist/trip.js), [route links](dist/routes.js), [styles](dist/map.css) and [icon](dist/compass.svg) belong to the browser interface.
+- The [server entry](worker/index.mjs) serves the public list and owner editing API. The project uses a hosted D1 database bound as `DB`. The [database migrations](drizzle/) and [hosting manifest](.openai/hosting.json) accompany the [build script](scripts/build.mjs). The registered owner account is configured privately in hosting.
+- To build the site from its private source, open the `website/` directory and run `npm ci`, then `npm run build`. Publish the site project when changing its code. Use HTTPS or localhost for browser GPS. Each deployment should keep the hosted database and its existing stop history.
 
 [Google Maps navigation URLs](https://developers.google.com/maps/documentation/urls/get-started) · [Browser geolocation permissions](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition)

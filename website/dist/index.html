@@ -16,6 +16,7 @@
     <div class="brand"><img src="./compass.svg" width="39" height="39" alt=""><span>KL <i>&amp;</i> the Coast</span></div>
     <span class="site-name">Trip map</span>
     <span class="header-dates"><span data-icon="calendar"></span>19–21 Dec 2026</span>
+    <button type="button" id="manage-stops" class="manage-button" aria-haspopup="dialog" aria-controls="editor-dialog">Manage stops</button>
   </header>
   <button type="button" id="mobile-stops" class="mobile-stops" aria-controls="directory" aria-expanded="false"><span data-icon="list"></span>Choose a stop<span class="mobile-count" id="mobile-count"></span></button>
   <div class="layout">
@@ -30,7 +31,11 @@
       <div class="directory-foot"><span data-icon="train"></span>Butterworth round trip</div>
     </aside>
     <main id="destination" tabindex="-1">
-      <div class="main-inner">
+      <div id="list-warning" class="list-warning" hidden><span id="list-warning-text" role="status"></span><button type="button" id="list-retry" class="text-button">Retry</button></div>
+      <section id="map-empty" class="main-inner blank-state" aria-live="polite">
+        <h2 id="empty-title">Loading trip stops…</h2><p id="empty-copy"></p>
+      </section>
+      <div id="map-content" class="main-inner" hidden>
         <section class="place-heading" aria-labelledby="place-name">
           <div class="place-meta"><span id="category-tag" class="category-tag"></span><span class="meta-divider" aria-hidden="true"></span><span id="place-day"></span></div>
           <h2 id="place-name">Trip map</h2>
@@ -53,6 +58,58 @@
       </div>
     </main>
   </div>
+  <dialog id="editor-dialog" class="editor-dialog" aria-labelledby="editor-title">
+    <div class="editor-head"><h2 id="editor-title">Manage stops</h2><button type="button" id="editor-close" class="editor-close" aria-label="Close stop editor" autofocus><span data-icon="close"></span></button></div>
+    <div class="editor-body">
+      <p id="editor-access" role="status">Checking editing access…</p>
+      <a id="editor-signin" class="primary" href="/signin-with-chatgpt?return_to=%2F%3Fmanage%3D1" target="_top" hidden>Sign in with ChatGPT</a>
+      <button type="button" id="editor-access-retry" class="small-button" hidden>Check access again</button>
+      <div id="editor-tools" hidden>
+        <p id="editor-status" class="editor-status" role="status" aria-live="polite" hidden></p>
+        <button type="button" id="editor-save-retry" class="small-button save-retry" hidden>Retry save</button>
+        <fieldset id="editor-fields">
+          <legend class="sr-only">Shared trip stops</legend>
+          <div id="editor-actions" class="editor-actions" role="group" aria-label="Manage stops">
+            <button type="button" data-action="add" aria-controls="add-panel" aria-pressed="true">Add</button>
+            <button type="button" data-action="remove" aria-controls="remove-panel" aria-pressed="false">Remove</button>
+            <button type="button" data-action="restore" aria-controls="restore-panel" aria-pressed="false">Restore</button>
+          </div>
+          <section id="add-panel" aria-labelledby="add-title">
+            <h3 id="add-title">Add a stop</h3>
+            <form id="add-stop-form" class="editor-form">
+              <label for="new-name">Stop name</label><input id="new-name" name="name" type="text" required maxlength="100" placeholder="e.g. Central Market">
+              <label for="new-query">Place and town, address or coordinates</label><input id="new-query" name="query" type="text" required maxlength="200" aria-describedby="query-hint" placeholder="e.g. Central Market, Kuala Lumpur">
+              <p id="query-hint" class="editor-hint">Enter a branch name and town, a street address, or latitude and longitude from Google Maps.</p>
+              <div class="editor-pair">
+                <div><label for="new-day">Trip day</label><select id="new-day" name="day"><option value="Saturday">Saturday 19 Dec</option><option value="Sunday">Sunday 20 Dec</option><option value="Monday">Monday 21 Dec</option><option value="Travel">Stations &amp; stays</option></select></div>
+                <div><label for="new-kind">Type</label><select id="new-kind" name="kind"><option value="Visit">Sight</option><option value="Food">Food</option><option value="Travel">Travel</option><option value="Stay">Stay</option></select></div>
+              </div>
+              <label for="new-time">Visit time <span>(optional)</span></label><input id="new-time" name="time" type="text" maxlength="100" placeholder="e.g. 12:30–13:15">
+              <label for="new-detail">Trip note <span>(optional)</span></label><textarea id="new-detail" name="detail" rows="2" maxlength="400" placeholder="What would you like to do here?"></textarea>
+              <button type="submit" class="primary editor-submit">Save stop</button>
+            </form>
+          </section>
+          <section id="remove-panel" aria-labelledby="remove-title" hidden>
+            <h3 id="remove-title">Remove a stop</h3>
+            <p id="no-active" class="editor-hint" hidden>There are no active stops to remove.</p>
+            <div id="remove-controls" class="editor-form">
+              <label for="remove-id">Active stop</label><select id="remove-id"></select>
+              <button type="button" id="review-remove" class="small-button editor-submit">Remove stop…</button>
+              <div id="remove-review" class="remove-review" hidden><p id="remove-question"></p><div class="review-actions"><button type="button" id="confirm-remove" class="remove-confirm">Confirm removal</button><button type="button" id="cancel-remove" class="small-button">Keep stop</button></div></div>
+            </div>
+          </section>
+          <section id="restore-panel" aria-labelledby="restore-title" hidden>
+            <h3 id="restore-title">Restore a stop</h3>
+            <p id="no-removed" class="editor-hint" hidden>There are no removed stops to restore.</p>
+            <div id="restore-controls" class="editor-form">
+              <label for="restore-id">Removed stop</label><select id="restore-id"></select>
+              <button type="button" id="restore-stop" class="primary editor-submit">Restore stop</button>
+            </div>
+          </section>
+        </fieldset>
+      </div>
+    </div>
+  </dialog>
   <noscript><p class="script-note">Enable JavaScript to browse stops and use GPS. <a href="https://www.google.com/maps">Open Google Maps</a></p></noscript>
 </body>
 </html>

@@ -1,5 +1,11 @@
 # GitHub travel archive change log
 
+## 2026-11-22, phone editing and shared stop snapshots
+
+- Added an owner sign-in to the shared map. **Manage stops** lets the owner add, remove and restore places on a phone. Friends use the same public link for directions, and a confirmed change is saved in the hosted database.
+- Kept the [original 39 stop records](website/dist/stops.json) and seeded a separate [snapshot of the visible map](website/snapshots/current-stops.json) at revision 0. The [archive workflow](.github/workflows/archive-trip-stops.yml) checks daily, on a manual run and when its implementation changes on `main`. It records a new snapshot only when the public revision or visible list changes.
+- Updated the [phone guide](website/README.md) and [future planning instructions](AGENTS.md) so a new session reads the live list first and can recover an earlier visible list from private Git history.
+
 ## 2026-11-22, Version 3 and the phone map
 
 - Recovered both original illustrated 22-page PDFs and the original planning note from earlier chat attachments. Their SHA-256 values match the ones preserved in the archive. [Original files and fingerprints](sources/original-files-and-integrity-2026-11-22.md).

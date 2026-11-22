@@ -209,3 +209,7 @@ The public map opened in a signed-out phone-style check, and I verified the driv
 ## Saved outcome
 
 [Public trip map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/) · [Version 3 files](../Version_3) · [Previous original reports](../originals) · [Website source](../../website/README.md) · [Instructions for the next planning session](../../AGENTS.md)
+
+## Later update to the shared map
+
+The trip owner can now sign in with ChatGPT on a phone to add, remove or restore a stop. Friends keep using the same link. A successful save updates the hosted list immediately. Future planning sessions should check that list for changes made during the holiday. The first private recovery snapshot contains the 39 original stops at revision 0. Subsequent snapshots record the stops visible when the archive runs. [Live list](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops) · [Latest private snapshot](../../website/snapshots/current-stops.json) · [Phone instructions](../../website/README.md)

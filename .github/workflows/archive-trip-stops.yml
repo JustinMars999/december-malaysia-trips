@@ -1,0 +1,66 @@
+name: Archive live trip stops
+
+on:
+  schedule:
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/archive-trip-stops.yml
+      - .github/scripts/snapshot_stops.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-live-trip-stops
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      ARCHIVE_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Check out the private archive
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Check snapshot validation
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_*.py'
+
+      - name: Save the current visible stops
+        shell: bash
+        run: |
+          set -euo pipefail
+          snapshot=website/snapshots/current-stops.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3; do
+            # An unrelated commit may have landed. Start from the new head and read the live list again.
+            git fetch --quiet --no-tags origin "refs/heads/$ARCHIVE_BRANCH"
+            git switch --quiet --detach FETCH_HEAD
+            curl --fail --silent --show-error --retry 2 --connect-timeout 10 --max-time 30 \
+              --header 'Accept: application/json' --header 'Cache-Control: no-cache' \
+              --output "$RUNNER_TEMP/trip-stops.json" \
+              https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops
+            python3 -B .github/scripts/snapshot_stops.py < "$RUNNER_TEMP/trip-stops.json"
+            git add -- "$snapshot"
+            if git diff --cached --quiet -- "$snapshot"; then
+              echo "The archive already matches the live list."
+              exit 0
+            fi
+
+            git commit -m "Archive current trip map stops" -- "$snapshot"
+            if git push origin "HEAD:refs/heads/$ARCHIVE_BRANCH"; then
+              exit 0
+            fi
+            echo "Push attempt $attempt declined. Checking for a newer archive head."
+          done
+          echo "The snapshot could not be pushed after three attempts." >&2
+          exit 1

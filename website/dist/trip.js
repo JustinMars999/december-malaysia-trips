@@ -1,4 +1,5 @@
 import { mapLinks, distanceMetres, suggestedMode } from './routes.js';
+import { setupEditor } from './editor.js';
 
 const $ = name => document.getElementById(name);
 const symbols = {
@@ -27,7 +28,9 @@ const dayTabs = { All: 'All', Saturday: 'Sat 19', Sunday: 'Sun 20', Monday: 'Mon
 const kindTabs = { All: 'All types', Food: 'Food', Visit: 'Sights', Other: 'Travel & stay' };
 const mobile = matchMedia('(max-width: 760px)');
 const state = { stops: [], selected: null, day: 'All', kind: 'All', search: '', mode: 'walking', modeChosen: false,
-  origin: 'gps', address: '', position: null, gps: 'pending', watch: null, generation: 0 };
+  origin: 'gps', address: '', position: null, gps: 'pending', watch: null, generation: 0, revision: -1 };
+let editor;
+let publicRead;
 
 function icon(name) {
   const el = document.createElement('span');
@@ -87,7 +90,7 @@ function renderList() {
       const copy = dom('span', 'stop-copy');
       copy.append(dom('strong', '', stop.name), dom('small', '', stop.location));
       button.append(sign, copy);
-      if (stop.id === state.selected.id) {
+      if (stop.id === state.selected?.id) {
         button.setAttribute('aria-current', 'true');
         const mark = dom('span', 'selected-mark');
         mark.append(icon('check'));
@@ -96,7 +99,11 @@ function renderList() {
       fragment.append(button);
     }
   }
-  if (!count) fragment.append(dom('p', 'empty', 'No stops match. Try a different name, day or type.'));
+  if (!count) {
+    const message = state.stops.length ? 'No stops match. Try a different name, day or type.'
+      : state.revision < 0 ? 'Waiting for the shared trip list.' : 'There are no stops on this trip yet.';
+    fragment.append(dom('p', 'empty', message));
+  }
   list.replaceChildren(fragment);
   $('total').textContent = String(count);
   $('mobile-count').textContent = String(count);
@@ -167,7 +174,7 @@ function stopGPS() {
 
 function startGPS() {
   stopGPS();
-  if (document.hidden) return;
+  if (document.hidden || !state.selected) return;
   if (!window.isSecureContext || !navigator.geolocation) {
     state.gps = 'unavailable'; renderRoute(); return;
   }
@@ -196,6 +203,7 @@ function startGPS() {
 }
 
 function selectStop(stop, save = true) {
+  if (!stop) return;
   state.selected = stop;
   if (!state.modeChosen) state.mode = suggestedMode(stop);
   if (save && location.hash !== `#${stop.id}`) history.replaceState(null, '', `#${stop.id}`);
@@ -213,7 +221,89 @@ function selectStop(stop, save = true) {
 }
 
 function fromHash() {
-  return state.stops.find(stop => `#${stop.id}` === location.hash) || state.stops.find(stop => stop.id === '118-mall');
+  return state.stops.find(stop => `#${stop.id}` === location.hash)
+    || state.stops.find(stop => stop.id === '118-mall') || state.stops[0];
+}
+
+function updateOrigins() {
+  const select = $('origin');
+  if (!['gps', 'address'].includes(state.origin) && !state.stops.some(stop => stop.id === state.origin)) {
+    state.origin = 'address';
+    state.address = '';
+    $('address').value = '';
+  }
+  select.replaceChildren(new Option('My current location', 'gps'), new Option('Enter an address…', 'address'));
+  for (const [day, label] of Object.entries(dayNames)) {
+    const stops = state.stops.filter(stop => stop.day === day);
+    if (!stops.length) continue;
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const stop of stops) group.append(new Option(stop.name, stop.id));
+    select.append(group);
+  }
+  select.value = state.origin;
+}
+
+function applySnapshot(snapshot, preferredId) {
+  if (!Number.isSafeInteger(snapshot.revision) || snapshot.revision < 0 || !Array.isArray(snapshot.stops)) {
+    throw new Error('The trip list could not be read.');
+  }
+  if (snapshot.revision < state.revision) return false;
+  $('list-warning').hidden = true;
+  if (snapshot.revision === state.revision && !preferredId) return true;
+  const previous = state.selected;
+  state.revision = snapshot.revision;
+  state.stops = snapshot.stops;
+  updateOrigins();
+  const next = state.stops.find(stop => stop.id === preferredId)
+    || state.stops.find(stop => stop.id === previous?.id) || fromHash();
+  $('map-empty').hidden = Boolean(next);
+  $('map-content').hidden = !next;
+  if (next) {
+    if (preferredId && next.id === preferredId) {
+      state.day = state.kind = 'All';
+      state.search = $('search').value = '';
+      markChoice($('days'), state.day);
+      markChoice($('kinds'), state.kind);
+    }
+    selectStop(next, Boolean(preferredId || previous || location.hash));
+    if (!previous && state.origin === 'gps' && state.gps !== 'denied') startGPS();
+  } else {
+    state.selected = null;
+    stopGPS();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    $('map-frame').removeAttribute('src');
+    $('directions').removeAttribute('href');
+    $('pin').removeAttribute('href');
+    document.title = 'KL & the Coast · Trip map';
+    $('empty-title').textContent = 'No trip stops yet';
+    $('empty-copy').textContent = 'The first shared stop will appear here once it is added.';
+    renderList();
+  }
+  editor?.syncStops();
+  return true;
+}
+
+function refreshStops() {
+  if (publicRead) return publicRead;
+  publicRead = (async () => {
+    try {
+      const response = await fetch('/api/stops', { cache: 'no-store', credentials: 'same-origin' });
+      if (!response.ok) throw new Error('Trip list unavailable');
+      applySnapshot(await response.json());
+    } catch {
+      if (state.revision < 0) {
+        $('empty-title').textContent = 'The trip stops couldn’t load';
+        $('empty-copy').textContent = 'Check your connection and try again.';
+      }
+      $('list-warning-text').textContent = state.revision < 0
+        ? 'The shared list is unavailable.' : 'The shared list couldn’t refresh. Showing the last stops received.';
+      $('list-warning').hidden = false;
+    } finally {
+      publicRead = null;
+    }
+  })();
+  return publicRead;
 }
 
 function bindControls() {
@@ -230,14 +320,6 @@ function bindControls() {
     if (mobile.matches) { window.scrollTo(0, 0); $('destination').focus({ preventScroll: true }); }
     else $('stop-list').querySelector('[aria-current=true]')?.focus({ preventScroll: true });
   });
-  $('origin').add(new Option('My current location', 'gps'));
-  $('origin').add(new Option('Enter an address…', 'address'));
-  for (const [day, label] of Object.entries(dayNames)) {
-    const group = document.createElement('optgroup');
-    group.label = label;
-    for (const stop of state.stops.filter(item => item.day === day)) group.append(new Option(stop.name, stop.id));
-    $('origin').append(group);
-  }
   $('origin').addEventListener('change', e => {
     state.origin = e.target.value;
     if (state.origin === 'gps') startGPS();
@@ -245,6 +327,7 @@ function bindControls() {
     if (state.origin === 'address') $('address').focus();
   });
   $('retry').addEventListener('click', startGPS);
+  $('list-retry').addEventListener('click', refreshStops);
   $('address-form').addEventListener('submit', e => {
     e.preventDefault();
     state.address = $('address').value.trim();
@@ -265,25 +348,30 @@ function bindControls() {
   mobile.addEventListener('change', () => setDrawer(false, false));
   window.addEventListener('hashchange', () => selectStop(fromHash(), false));
   document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshVisible();
     if (state.origin !== 'gps') return;
     if (document.hidden) stopGPS();
     else if (state.gps !== 'denied') startGPS();
   });
   window.addEventListener('pagehide', stopGPS);
-  window.addEventListener('pageshow', e => { if (e.persisted && state.origin === 'gps' && state.gps !== 'denied') startGPS(); });
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    refreshVisible();
+    if (state.origin === 'gps' && state.gps !== 'denied') startGPS();
+  });
 }
 
 for (const marker of document.querySelectorAll('[data-icon]')) marker.append(icon(marker.dataset.icon));
-try {
-  const response = await fetch('./stops.json');
-  if (!response.ok) throw new Error('Stop list unavailable');
-  state.stops = await response.json();
-  bindControls();
-  selectStop(fromHash(), false);
-  startGPS();
-} catch {
-  $('place-name').textContent = 'The stop list couldn’t load';
-  $('place-detail').textContent = 'Check your connection and reload the page.';
-  $('route-status').textContent = 'You can still open Google Maps.';
-  $('directions').href = 'https://www.google.com/maps';
+bindControls();
+renderList();
+editor = setupEditor({ getStops: () => state.stops, getSelected: () => state.selected, applySnapshot, refreshStops });
+
+function refreshVisible() {
+  if (document.hidden) return;
+  refreshStops();
+  editor.refreshAccess();
 }
+
+window.addEventListener('focus', refreshVisible);
+window.setInterval(refreshVisible, 60000);
+refreshStops();
