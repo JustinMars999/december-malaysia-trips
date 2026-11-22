@@ -30,7 +30,7 @@ For three friends, 19–21 December, with an optional Friday 18 December start. 
 - [Location and food folder instructions](location%20and%20food/README.md).
 
 ## Sources and original reports
-- [Original illustrated PDF guides and editable XLSX Library links, with SHA-256](sources/original-files-and-integrity-2026-11-22.md).
+- [Original illustrated Version 1 PDF](plans/originals/Version_1.pdf), [Version 2 PDF](plans/originals/Version_2.pdf) and [original planning notes](plans/originals/Previous_planning_notes.txt). The [file index](sources/original-files-and-integrity-2026-11-22.md) records the workbook and the original SHA-256 fingerprints.
 - [Version 1 full extracted text](plans/transcripts/3_Idiot_Travel_Planning_Version_1_full_text.txt) and [Version 2 full extracted text](plans/transcripts/3_Idiot_Travel_Planning_Version_2_full_text.txt).
 - [Links to researched sources](sources/reference-links-from-reports-2026-11-22.md) and [saved Google Maps routes and place searches](sources/google-maps-routes-and-searches-2026-11-22.md).
 - [Older planning summary, preserved without overwriting](plans/archive/previous-report-text-original_2026-11-22.md).
@@ -38,4 +38,4 @@ For three friends, 19–21 December, with an optional Friday 18 December start. 
 ## Future updates
 **Read [AGENTS.md](AGENTS.md) first** before every save. Never delete older plans or rejected ideas. Mark when an option is unused or superseded, and verify GitHub writes. [Change log](CHANGELOG.md) | [Recovery/completeness status](TRIP_RECOVERY_STATUS.md).
 
-**Versions 1 and 2:** The original binary PDFs and XLSX remain in ChatGPT Library. GitHub contains their full text/value transcriptions and links, not the original binary files. The original prior-session claim of 43 researched records and 78 wishlist records was not independently recoverable; the 93 rows here were built from the presently accessible sources.
+The initial 93-row catalogue came from the accessible wishlists and guides. An earlier session referred to 43 researched records and 78 wishlist records. Their exact source datasets remain unidentified. The [recovery record](TRIP_RECOVERY_STATUS.md) tracks the available originals, transcripts and budget data.

@@ -2,6 +2,7 @@
 
 ## 2026-11-22, Version 3 and the phone map
 
+- Recovered both original illustrated 22-page PDFs and the original planning note from earlier chat attachments. Their SHA-256 values match the ones preserved in the archive. [Original files and fingerprints](sources/original-files-and-integrity-2026-11-22.md).
 - Saved the editable Word report and matching 12-page PDF under `plans/Version_3/`, the timetable in `plans/`, the cost comparison in `budgets/`, and the original map/research links in `sources/`.
 - Preserved the available user and assistant trip discussions in three chronological records under `plans/discussions/`, including why the group chose direct ETS, the Friday option and the requested phone GPS behavior.
 - Published the [phone map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/) for 39 Version 3 stops and saved its source under `website/`. Each visitor decides whether to share their own location with Maps. The source archive does not contain visitor coordinates.

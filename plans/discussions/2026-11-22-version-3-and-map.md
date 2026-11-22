@@ -197,3 +197,15 @@ I’ll make GitHub the starting point for future updates to this trip. Once I’
 **Nova**
 
 The map now has 39 places, food shops, stations and stays from Version 3. I’ve checked that Google Maps can show walking, driving and transit routes inside the page. I’ll now test the stop picker, the phone layout and what happens when GPS permission is declined.
+
+**Nova**
+
+Verified the live trip map.
+
+**Nova**
+
+The public map opened in a signed-out phone-style check, and I verified the driving route from the Army Museum to Wan Loong Temple. I also found the original illustrated Version 1 and 2 PDFs and matched their file fingerprints. I’m adding those to GitHub alongside Version 3.
+
+## Saved outcome
+
+[Public trip map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/) · [Version 3 files](../Version_3) · [Previous original reports](../originals) · [Website source](../../website/README.md) · [Instructions for the next planning session](../../AGENTS.md)
