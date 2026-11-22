@@ -1,17 +1,27 @@
-# Instructions for future ChatGPT and Codex updates
-
-Purpose: This private repository is a permanent history of the December 2026 Malaysia trip. It stores **all** discussed, researched and suggested places and food, including options that are not included in the final itinerary.
-
-## Every time the user asks to save a trip update
-1. Read this file, README.md, and the existing trip plans, catalogues and change log first.
-2. Save each newly discussed or researched place, attraction, market and food in `location and food/`. Never discard an option merely because it was not selected.
-3. Record a name, city/area, category (place/food/market), source URL if available, short description, and status: `planned`, `considering`, `researched-unused`, or `unverified`. Mark facts as unverified if evidence is missing; never invent maps, prices, hours or addresses.
-4. Update an existing entry rather than creating duplicates. Preserve its earlier decisions in a dated history note when the status or plan changes.
-5. Keep **Version 1**, **Version 2**, the original wishlist, and other previous itinerary versions. Create a new dated revision instead of silently overwriting older plans. Make the latest recommended plan easy to locate.
-6. Keep separate Ipoh and Taiping days if updating a five-day guide, and preserve the Taiping pasar breakfast/local food request.
-7. Update `CHANGELOG.md` with the date, what was added or changed, and which files were updated. Include links and provenance where possible.
-8. Commit saved files to the repository's default branch, verify they appear on GitHub, and report the commit or file links. A created blob without a commit is **not** considered saved.
-9. Never claim a file, source, count or archive was saved unless it can be verified in the branch. If earlier chat materials are unavailable, state this clearly, keep the recoverable facts and request the original file only if essential.
-10. Write simple English, short sections and clearly separated days. Keep history complete, even if a new itinerary makes an earlier option obsolete.
+# Instructions for ChatGPT and Codex: Malaysia trip archive
 
 Repository: https://github.com/JustinMars999/december-malaysia-trips
+Purpose: Keep the complete history of our December 2026 Malaysia holiday, **including every place and food discussed, even if never used**.
+
+## What to do whenever the user says "save this" or "save today's trip discussion"
+1. Read `README.md`, `AGENTS.md`, `location and food/catalog.csv`, the relevant plans and `CHANGELOG.md`.
+2. Identify new places, dishes, restaurants, attractions, hotels, routes, dates, budget assumptions and user preferences. Save them to a relevant folder.
+3. Add every *new* place or food to `location and food/catalog.csv`. Include city, category, original name, planned/considering/unused status, notes and a source. If already present, update the status/notes, not another duplicate. Preserve meaningful aliases.
+4. Keep original wishlists unchanged as historical records. Preserve unused and rejected ideas; **never delete them just because a route changes**. Distinguish `planned`, `considering`, `researched-unused`, `unverified`, and `superseded`.
+5. Keep Version 1, Version 2 and older itinerary revisions in `plans/` and `plans/archive/`. Create a dated new version when a route changes. Never silently overwrite or relabel an old plan as the latest.
+6. Write short, clear day-by-day plans, with times marked MYT. Keep the independent Ipoh and Taiping days visible, and **preserve Taiping pasar breakfast and local food**.
+7. Save budgets in `budgets/` with group size, hotel-room count, car assumptions, currency, 10% buffer and whether a figure is an estimate or confirmed cost. Personal Gundam shopping is separate.
+8. Save links to original reports, research references and map searches in `sources/`; distinguish verified place pins from Google Maps search links. Never invent an address, link, live price or service hour.
+9. If source files are attached, preserve their text, references and a source link. When a PDF/XLSX/ZIP binary cannot be uploaded through the current GitHub connector, **explicitly report that** and keep original Library links and/or a downloadable backup. Do not claim text transcripts are identical to binary files.
+10. Update `CHANGELOG.md` with date, files changed and reason. Verify every requested GitHub file by fetching it from the default branch after committing. A blob without a commit is **not** saved.
+
+## Folder guide
+- `plans/`: revised itineraries and day-by-day tables
+- `plans/archive/`: older/abandoned planning texts and previous decisions
+- `plans/transcripts/`: text extracted from user-supplied PDFs
+- `location and food/`: complete wishlist, location catalog and researched/unused choices
+- `budgets/`: editable budget links, comparisons and snapshots
+- `sources/`: original file links, source references, map searches and integrity notes
+
+## What to say after saving
+Give the new GitHub file/commit links, a short count of what changed, and any unresolved source or file limitations. Never claim to have recovered the exact earlier 43-record / 78-record dataset unless those original records are actually available.
