@@ -24,10 +24,9 @@ The editable report and designed PDF use the same 77 distinct URL targets. The h
 - The original [Version 1 coast-first PDF](plans/originals/Version_1.pdf) and [Version 2 city-first PDF](plans/originals/Version_2.pdf) were recovered from the earlier conversation. Both opened as 22-page guides, and their bytes match the historical SHA-256 fingerprints. The [Version 1 summary](plans/Version_1_Coast_First_2026-11-22.md), [Version 2 summary](plans/Version_2_City_First_2026-11-22.md), [Version 1 transcript](plans/transcripts/3_Idiot_Travel_Planning_Version_1_full_text.txt) and [Version 2 transcript](plans/transcripts/3_Idiot_Travel_Planning_Version_2_full_text.txt) remain available.
 - The [original planning note as attached](plans/originals/Previous_planning_notes.txt) also matches its historical SHA-256. It contains 184 lines. The [Markdown planning summary](plans/archive/previous-report-text-original_2026-11-22.md) preserves the superseded routes and budgets. The [five-day budget comparison](budgets/2026-11-22-comparison.md) includes the separately proposed Ipoh and Taiping outings.
 - The earlier source archive contains [47 research references](sources/reference-links-from-reports-2026-11-22.md), [saved map routes and place searches](sources/google-maps-routes-and-searches-2026-11-22.md), and [original Library links and SHA-256 values](sources/original-files-and-integrity-2026-11-22.md).
+- The [original editable budget workbook](budgets/3_Idiot_Travel_Budget_Comparison.xlsx) was recovered from ChatGPT Library. Its 14,920 bytes match the [recorded SHA-256](sources/original-files-and-integrity-2026-11-22.md#original-editable-budget). Both **Budget comparison** and **Actuals** are included. The [worksheet value snapshot](budgets/workbook_value_snapshot_2026-11-22.txt) is also available.
 
 ## Remaining limits
-
-The 14,920-byte original budget XLSX still requires recovery. Its [Library link and expected hash](sources/original-files-and-integrity-2026-11-22.md) and [worksheet value snapshot](budgets/workbook_value_snapshot_2026-11-22.txt) remain available. A search of the accessible Downloads, Desktop and Documents locations found no matching workbook on 22 November.
 
 A prior session mentioned 43 researched records and 78 wishlist records. Those exact datasets could not be recovered. The catalogue here records its own traceable sources.
 

@@ -14,6 +14,6 @@ The earlier guides remain accessible through their [Version 1 Library link](http
 
 ## Original editable budget
 
-The archive records `3_Idiot_Travel_Budget_Comparison.xlsx` as 14,920 bytes with SHA-256 `246bf9e5c3615a549a1a52d128887f13db0c13ece74adac417578a6b58ae17e5`. Its two worksheets are **Budget comparison** and **Actuals**. An exact workbook was not found in the accessible Downloads, Desktop or Documents locations checked on 22 November. Its original file reference is the [ChatGPT Library workbook link](https://chatgpt.com/library?file_id=libfile_fde3_f-52d92a33d8588191ac32ec93da1148d4_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal).
+The [original Excel workbook](../budgets/3_Idiot_Travel_Budget_Comparison.xlsx) was recovered from its [ChatGPT Library item](https://chatgpt.com/library?file_id=libfile_fde3_f-52d92a33d8588191ac32ec93da1148d4_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal). Its 14,920 bytes match the previously recorded SHA-256 `246bf9e5c3615a549a1a52d128887f13db0c13ece74adac417578a6b58ae17e5`. It contains the **Budget comparison** and **Actuals** worksheets.
 
-The [workbook value snapshot](../budgets/workbook_value_snapshot_2026-11-22.txt) and [budget comparison summary](../budgets/2026-11-22-comparison.md) preserve the available worksheet values. The original XLSX, including its editable formulas and formatting, still requires recovery.
+The [worksheet value snapshot](../budgets/workbook_value_snapshot_2026-11-22.txt) and [budget comparison summary](../budgets/2026-11-22-comparison.md) remain available for reading on a phone.

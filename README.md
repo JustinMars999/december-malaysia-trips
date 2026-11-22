@@ -34,7 +34,7 @@ For three friends, 19–21 December, with an optional Friday 18 December start. 
 - [Location and food folder instructions](location%20and%20food/README.md).
 
 ## Sources and original reports
-- [Original illustrated Version 1 PDF](plans/originals/Version_1.pdf), [Version 2 PDF](plans/originals/Version_2.pdf) and [original planning notes](plans/originals/Previous_planning_notes.txt). The [file index](sources/original-files-and-integrity-2026-11-22.md) records the workbook and the original SHA-256 fingerprints.
+- [Original illustrated Version 1 PDF](plans/originals/Version_1.pdf), [Version 2 PDF](plans/originals/Version_2.pdf) and [original planning notes](plans/originals/Previous_planning_notes.txt). The [original editable budget workbook](budgets/3_Idiot_Travel_Budget_Comparison.xlsx) is also archived. The [file index](sources/original-files-and-integrity-2026-11-22.md) records the original SHA-256 fingerprints.
 - [Version 1 full extracted text](plans/transcripts/3_Idiot_Travel_Planning_Version_1_full_text.txt) and [Version 2 full extracted text](plans/transcripts/3_Idiot_Travel_Planning_Version_2_full_text.txt).
 - [Links to researched sources](sources/reference-links-from-reports-2026-11-22.md) and [saved Google Maps routes and place searches](sources/google-maps-routes-and-searches-2026-11-22.md).
 - [Older planning summary, preserved without overwriting](plans/archive/previous-report-text-original_2026-11-22.md).

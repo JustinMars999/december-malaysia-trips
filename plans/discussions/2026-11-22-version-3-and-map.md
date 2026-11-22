@@ -277,3 +277,5 @@ hi nova, do you alrady update evrything to github?
 **Archive check on 22 November 2026**
 
 The [private snapshot](../../website/snapshots/current-stops.json) matched all 39 places on the [live map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/) at revision 0. The phone-editing discussion and the WhatsApp message above were added to the archive. [Reports and original file status](../../TRIP_RECOVERY_STATUS.md)
+
+The [original editable Excel budget](../../budgets/3_Idiot_Travel_Budget_Comparison.xlsx) was recovered from ChatGPT Library. Its file size and SHA-256 match the historical record. [File verification](../../sources/original-files-and-integrity-2026-11-22.md#original-editable-budget)

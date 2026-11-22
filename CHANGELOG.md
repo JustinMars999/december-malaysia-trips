@@ -1,5 +1,9 @@
 # GitHub travel archive change log
 
+## 2026-11-22, original Excel budget recovered
+
+- Recovered the [editable budget workbook](budgets/3_Idiot_Travel_Budget_Comparison.xlsx) from the original ChatGPT Library attachment and verified its SHA-256 against the historical record. Updated the [file index](sources/original-files-and-integrity-2026-11-22.md#original-editable-budget) and [recovery status](TRIP_RECOVERY_STATUS.md).
+
 ## 2026-11-22, WhatsApp message and archive check
 
 - Saved the owner and friend editing replies and the [WhatsApp message for the group](plans/discussions/2026-11-22-version-3-and-map.md#whatsapp-message-for-the-group). The root README links directly to the message.

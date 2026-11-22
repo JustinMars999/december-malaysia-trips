@@ -1,6 +1,6 @@
 # December 2026, five-day travel budget comparison
 
-[Editable source workbook in ChatGPT Library](https://chatgpt.com/library?file_id=libfile_fde3_f-52d92a33d8588191ac32ec93da1148d4_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal) | [Version 1 guide](https://chatgpt.com/library?file_id=libfile_fde3_f-b69b35c6378481919e6671ec98677bfb_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal) | [Version 2 guide](https://chatgpt.com/library?file_id=libfile_fde3_f-b7316a7c6bf88191813a03b6fb0295ad_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal)
+[Open the original editable Excel budget](3_Idiot_Travel_Budget_Comparison.xlsx) · [Source workbook in ChatGPT Library](https://chatgpt.com/library?file_id=libfile_fde3_f-52d92a33d8588191ac32ec93da1148d4_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal) | [Version 1 guide](https://chatgpt.com/library?file_id=libfile_fde3_f-b69b35c6378481919e6671ec98677bfb_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal) | [Version 2 guide](https://chatgpt.com/library?file_id=libfile_fde3_f-b7316a7c6bf88191813a03b6fb0295ad_0a9fe398f3f88191b8c73f91d65b5109&account_id=personal)
 
 **Choose only one three-day trip**, then add one Ipoh and one Taiping trip.
 
