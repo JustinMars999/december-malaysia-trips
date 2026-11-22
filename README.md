@@ -8,7 +8,7 @@ Private permanent archive for **15 December 2026 to 6 January 2027**, including 
 
 The map works for anyone with the link. Tap **Choose a stop** on a phone, allow location access, and select Walk, Drive or Transit. You can also start from another trip stop or an address. The page and Google Maps need an internet connection. Save the PDF on your phone for offline reading.
 
-To let a friend add a place, open **Manage stops**, sign in as the trip owner, and open **Friends**. Enter the email they use for ChatGPT and tap **Allow friend**. Send them the [Manage stops link](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1). They can sign in on their phone, add a place and tap **Save stop**. Everyone can see it on the shared map after refreshing. The owner can also remove or restore stops and withdraw a friend's access. [Phone editing and recovery instructions](website/README.md)
+To let a friend add a place, open **Manage stops**, sign in as the trip owner, and open **Friends**. Enter the email they use for ChatGPT and tap **Allow friend**. Send them the [Manage stops link](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1). They can sign in on their phone, add a place and tap **Save stop**. Everyone can see it on the shared map after refreshing. The owner can also remove or restore stops and withdraw a friend's access. [Phone editing and recovery instructions](website/README.md) · [Copy the WhatsApp message for your friends](plans/discussions/2026-11-22-version-3-and-map.md#whatsapp-message-for-the-group)
 
 For the latest list, read the [live stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops). The private archive also keeps a [daily snapshot](website/snapshots/current-stops.json) and the [original 39 Version 3 stops](website/dist/stops.json). An edit saved on the phone can appear on the map before the next GitHub snapshot.
 
@@ -29,7 +29,7 @@ For three friends, 19–21 December, with an optional Friday 18 December start. 
 
 ## Find every place and food idea
 - [Original wishlist (66 named entries)](location%20and%20food/original-wishlist-2026-11-22.md), including **unused** suggestions and the original notes.
-- [Searchable catalogue, 128 archived rows](location%20and%20food/catalog.csv), including 93 historical rows and 35 places, foods or alternatives added for Version 3.
+- [Searchable catalogue, 129 archived rows](location%20and%20food/catalog.csv), including 93 historical rows, 35 Version 3 entries and one example from the phone-editing discussion.
 - [Additional guide-derived locations, foods and hotels](location%20and%20food/guide-derived-places-food-2026-11-22.md).
 - [Location and food folder instructions](location%20and%20food/README.md).
 

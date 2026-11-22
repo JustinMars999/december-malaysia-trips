@@ -214,6 +214,22 @@ The public map opened in a signed-out phone-style check, and I verified the driv
 
 The trip owner can now sign in with ChatGPT on a phone to add, remove or restore a stop. Friends keep using the same link. A successful save updates the hosted list immediately. Future planning sessions should check that list for changes made during the holiday. The first private recovery snapshot contains the 39 original stops at revision 0. Subsequent snapshots record the stops visible when the archive runs. [Live list](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops) · [Latest private snapshot](../../website/snapshots/current-stops.json) · [Phone instructions](../../website/README.md)
 
+**Justin**
+
+nova, for example if i found news place to visit then if i want to add in location in the website you create how? i want to add or remove
+
+**Nova’s reply when only the owner could edit**
+
+You can now add or remove places from your phone. Open [Manage stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1) and tap **Sign in with ChatGPT** using your usual account.
+
+- **Add a place.** Tap **Add**, enter the name, and put its full address or branch and town in the map search field. For example, enter **ICC Pudu** as the name and **ICC Pudu, Jalan Kijang, Kuala Lumpur** for the map. Choose the day and **Food**, then tap **Save stop**.
+- **Remove a place.** Tap **Remove**, choose the stop, then tap **Remove stop** and **Confirm removal**.
+- **Undo a removal.** Tap **Restore**, choose the place, and tap **Restore stop**.
+
+Only your account can change the list. Your friends can refresh the [shared trip map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/) to see your changes without signing in.
+
+Your map currently has **39 stops**. I tested the editing controls on a separate copy, verified the first daily [GitHub backup](https://github.com/JustinMars999/december-malaysia-trips/blob/main/website/snapshots/current-stops.json), and removed the temporary files from your laptop.
+
 ## Friends adding their own stops
 
 **Justin**
@@ -223,3 +239,41 @@ can my friends also use the manager stop to add in the location?
 **Update**
 
 The owner can allow each friend by entering their ChatGPT sign-in email under **Manage stops → Friends**. The friend opens the same editor on their phone, signs in and adds the place to the group map. The owner can withdraw access, remove stops and restore them. [Manage stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1) · [Phone instructions](../../website/README.md)
+
+**Nova**
+
+Yes. Your friends can now add places to the shared trip map from their phones once you give them access.
+
+1. On your phone, open [Manage stops](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1) and sign in.
+2. Tap **Friends**, enter the email your friend uses for ChatGPT, then tap **Allow friend**.
+3. Tap **Copy link** and send it to your friend. They open it, sign in with their own account, enter the place, and tap **Save stop**.
+
+Everyone can refresh the map to see the new place. Only you can remove or restore stops. To stop a friend from adding more, tap **Revoke** beside their email. Places they already added stay on the map.
+
+I also saved the [phone instructions in your private GitHub repository](https://github.com/JustinMars999/december-malaysia-trips/blob/main/website/README.md#let-a-friend-add-places).
+
+## WhatsApp message for the group
+
+**Justin**
+
+how can i tell my frineds
+
+**Nova**
+
+You can paste this into your WhatsApp group:
+
+> Hey guys, here’s our KL and Port Dickson trip map! You can open it on your phone to see the places we’re visiting and get directions.
+>
+> If you find a good makan spot or somewhere fun to visit, just DM me the email you use for ChatGPT. Once I’ve added you, tap **Manage stops**, sign in, enter the place name and town, then tap **Save stop**. We’ll all see it on the map 😊
+>
+> [https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/)
+
+## GitHub archive check
+
+**Justin**
+
+hi nova, do you alrady update evrything to github?
+
+**Archive check on 22 November 2026**
+
+The [private snapshot](../../website/snapshots/current-stops.json) matched all 39 places on the [live map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/) at revision 0. The phone-editing discussion and the WhatsApp message above were added to the archive. [Reports and original file status](../../TRIP_RECOVERY_STATUS.md)

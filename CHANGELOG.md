@@ -1,5 +1,10 @@
 # GitHub travel archive change log
 
+## 2026-11-22, WhatsApp message and archive check
+
+- Saved the owner and friend editing replies and the [WhatsApp message for the group](plans/discussions/2026-11-22-version-3-and-map.md#whatsapp-message-for-the-group). The root README links directly to the message.
+- Recorded ICC Pudu as a phone-editor example in the [location catalogue](location%20and%20food/catalog.csv), bringing it to 129 records. Verified that the private snapshot and live site had the same 39 active stops at revision 0.
+
 ## 2026-11-22, friends can add places from their phones
 
 - Added a **Friends** tab where the owner grants or withdraws permission using the email a friend uses for ChatGPT. Each allowed friend can add a place through the [shared editor](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/?manage=1).

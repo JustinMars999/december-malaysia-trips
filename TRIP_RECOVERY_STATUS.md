@@ -7,7 +7,7 @@ Updated 22 November 2026. The wider holiday runs **15 December 2026 to 6 January
 - [Day-by-day plan](plans/Version_3_Rail_and_Coast_2026-11-22.md) covers both outbound trains, both KL days, one same-day coastal rental, the Monday evening train, and fallback times.
 - [Group and per-person costs](budgets/Version_3_2026-11-22.md) distinguish quoted prices, allowances, conditional alternatives and the refundable deposit. The Saturday start totals RM1,998.70 for three, the Friday start RM2,189.00.
 - [Map and research index](sources/Version_3_maps_and_research_2026-11-22.md) groups the 77 distinct URLs in both full reports, including map directions, named search queries, dated offers, weather sources and traveller reviews. The source offers and seat counts were observed on 22 November and can change.
-- [Location and food catalogue](location%20and%20food/catalog.csv) now contains 128 rows, comprising the 66 original entries, 27 derived from earlier reports and notes, and 35 new Version 3 records. Version 3 notes or statuses were added to 25 existing entries. Earlier names and decisions remain alongside the new ones.
+- [Location and food catalogue](location%20and%20food/catalog.csv) now contains 129 rows, comprising the 66 original entries, 27 from earlier reports and notes, 35 Version 3 entries and one place used to demonstrate the phone editor. Version 3 notes or statuses were added to 25 existing entries. Earlier names and decisions remain alongside the new ones.
 
 ### Full Version 3 files
 
