@@ -132,7 +132,7 @@ function renderRoute() {
   const typed = state.origin === 'address';
   const same = state.origin === state.selected.id;
   const originStop = state.stops.find(stop => stop.id === state.origin);
-  let origin = originStop?.coordinates || originStop?.query || '';
+  let origin = originStop?.query || '';
   let note = 'The map shows the route from your selected stop.';
   let status = 'Trip stop';
   if (typed) {
@@ -150,7 +150,7 @@ function renderRoute() {
     if (pos && state.gps === 'ready' && Number.isFinite(pos.accuracy)) status += ` · ±${Math.round(pos.accuracy)} m`;
   }
   if (same) { origin = ''; note = 'Your start and destination are the same. Select another stop for a route.'; }
-  const links = mapLinks(state.selected.coordinates || state.selected.query, origin, state.mode, phone);
+  const links = mapLinks(state.selected.query, origin, state.mode, phone);
   const map = $('map-frame');
   map.title = `${origin ? 'Google Maps route to' : 'Google Maps place for'} ${state.selected.name}`;
   if (map.getAttribute('src') !== links.embed) map.src = links.embed;
