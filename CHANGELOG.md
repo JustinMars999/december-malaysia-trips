@@ -1,5 +1,9 @@
 # GitHub travel archive change log
 
+## 2026-12-06, longer TRX visit and day-by-day timing
+
+- Added suggested visit windows to the [Version 4 itinerary](plans/Version_4_Klang_and_Kuala_Lumpur_2026-12-06.md). Saturday reserves 15:45–20:15 for shopping, dinner and the optional rooftop park at The Exchange TRX. Sunday allows 90 minutes from Coalfields back to central KL. Monday allows time to collect bags and reach KL Sentral by 16:45 for the proposed 18:22 train.
+
 ## 2026-12-06, Friday departure and new Klang and KL itinerary
 
 - Recorded the [Version 4 itinerary](plans/Version_4_Klang_and_Kuala_Lumpur_2026-12-06.md) for three nights at The Bed Bukit Bintang, Saturday in Klang and KL, Sunday in Selangor and KL, and Monday in Bukit Bintang before the evening ETS to Butterworth. It records the shared-ride option for the long midday Klang rail gap and the two provisional Friday trains.
