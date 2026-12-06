@@ -1,5 +1,10 @@
 # GitHub travel archive change log
 
+## 2026-12-06, Friday departure and new Klang and KL itinerary
+
+- Recorded the [Version 4 itinerary](plans/Version_4_Klang_and_Kuala_Lumpur_2026-12-06.md) for three nights at The Bed Bukit Bintang, Saturday in Klang and KL, Sunday in Selangor and KL, and Monday in Bukit Bintang before the evening ETS to Butterworth. It records the shared-ride option for the long midday Klang rail gap and the two provisional Friday trains.
+- Updated the [archive index](README.md), [phone map guide](website/README.md) and [place catalogue](location%20and%20food/catalog.csv). The catalogue has three new attractions and the Klang railway station. Existing entries for 中国酒店 and 巴生壁畫街 now include the selected names Chong Kok Kopitiam and Klang Art Street. Earlier itineraries, budgets and the original 39-stop map remain archived.
+
 ## 2026-11-22, original Excel budget and document backup recovered
 
 - Recovered the [editable budget workbook](budgets/3_Idiot_Travel_Budget_Comparison.xlsx) from the original ChatGPT Library attachment and verified its SHA-256 against the historical record. Updated the [file index](sources/original-files-and-integrity-2026-11-22.md#original-editable-budget) and [recovery status](TRIP_RECOVERY_STATUS.md).

@@ -2,9 +2,9 @@
 
 [Open the live map](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/)
 
-The route began with the 39 food shops, sights, stations and stays in Version 3. Anyone with the link can view the stops that are on the map today. Tap **Choose a stop** on a phone or select a name on a larger screen. The browser asks for location permission and may remember a previous choice. A granted position stays in page memory and is passed to Google Maps to draw directions. Each visitor supplies their own starting point. An address or another trip stop also works. Use **Directions in Google Maps** for navigation.
+The route began with the 39 food shops, sights, stations and stays in Version 3. Anyone with the link can view the stops that are on the map today. Tap **Choose a stop** on a phone or select a name on a larger screen. Directions start from **The Bed Bukit Bintang**. For GPS, choose **My current location** and allow location access. A granted position stays in page memory and is passed to Google Maps to draw directions. Each visitor can also choose another trip stop or enter an address. Use **Directions in Google Maps** for navigation.
 
-The map needs a data connection. The [private PDF](../plans/Version_3/Malaysia_Trip_Version_3.pdf) can be downloaded before the trip.
+The map needs a data connection. The [current Version 4 itinerary](../plans/Version_4_Klang_and_Kuala_Lumpur_2026-12-06.md) lists the selected stops for 18–21 December. The [historical Version 3 PDF](../plans/Version_3/Malaysia_Trip_Version_3.pdf) covers the earlier Port Dickson route.
 
 ## Change a stop from your phone
 
@@ -38,6 +38,8 @@ For an accidentally removed place, use **Restore** on the live map. If a record 
 While signed in, the owner can also open the [hosted history export](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/editor/export). It includes the original list, current and removed stops, and the recorded add, remove and restore events. If `nextAfter` contains a number, append `?after=` and that number to the export address to read the next page of events.
 
 ## Maintain the website source
+
+The source files below document the original Version 3 build. For the current stop list, read the [live stop feed](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops). The published map applies the Version 4 itinerary to the original stops and includes changes made through the stop editor. Use the current hosted Sites project when deploying changes.
 
 - The [site entry](dist/index.html), [interface](dist/trip.js), [route links](dist/routes.js), [styles](dist/map.css) and [icon](dist/compass.svg) belong to the browser interface.
 - The [server entry](worker/index.mjs) serves the public stops and checks each editing request. The project uses a hosted D1 database bound as `DB`. Friend permissions live in that database. The daily GitHub snapshot contains the shared stops. The [database migrations](drizzle/) and [hosting manifest](.openai/hosting.json) accompany the [build script](scripts/build.mjs). The registered owner account is configured privately in hosting.
