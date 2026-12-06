@@ -29,7 +29,8 @@ export function distanceMetres(a, b) {
 }
 
 export function suggestedMode(stop) {
-  if (stop.day === 'Sunday' || stop.id === 'bookxcess-sunway-square') return 'driving';
+  if (stop.day === 'Sunday' || stop.id === 'bookxcess-sunway-square' || stop.location?.startsWith('Port Dickson')) return 'driving';
+  if (stop.day === 'Saturday' && stop.location?.startsWith('Klang')) return 'transit';
   if (stop.kind === 'Travel' || stop.id === 'village-park') return 'transit';
   return 'walking';
 }

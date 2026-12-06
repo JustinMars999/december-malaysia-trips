@@ -1,4 +1,6 @@
-const DAYS = new Set(['Saturday', 'Sunday', 'Monday', 'Travel']);
+import { itinerary } from './itinerary.mjs';
+
+const DAYS = new Set(['Friday', 'Saturday', 'Sunday', 'Monday', 'Travel']);
 const KINDS = new Set(['Visit', 'Food', 'Travel', 'Stay']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const BODY_LIMIT = 16_384;
@@ -201,7 +203,17 @@ function catalog(seed, rows) {
   }
   const stops = [];
   const removed = [];
-  for (const stop of entries.values()) (hidden.has(stop.id) ? removed : stops).push(stop);
+  for (const id of new Set([...itinerary.keys(), ...entries.keys()])) {
+    const entry = entries.get(id);
+    if (!entry) continue;
+    let stop = entry;
+    if (itinerary.has(id)) {
+      stop = { ...entry, ...itinerary.get(id) };
+    } else if (!id.startsWith('custom-') || id === 'custom-f78f5419-79e4-4977-988a-5cda68ccc86a') {
+      stop = { ...entry, day: 'Travel', time: 'Optional', detail: 'Saved as an alternative for this trip.' };
+    }
+    (hidden.has(id) ? removed : stops).push(stop);
+  }
   return { stops, revision, removed };
 }
 

@@ -21,14 +21,14 @@ const symbols = {
   list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/>'
 };
 const kindIcons = { Visit: 'visit', Food: 'food', Travel: 'train', Stay: 'stay' };
-const dayNames = { Saturday: 'Saturday 19 Dec', Sunday: 'Sunday 20 Dec', Monday: 'Monday 21 Dec', Travel: 'Stations & stays' };
-const dayAreas = { Saturday: 'Kuala Lumpur', Sunday: 'Klang & the coast', Monday: 'Petaling Jaya & KL', Travel: 'Travel options' };
+const dayNames = { Friday: 'Friday 18 Dec', Saturday: 'Saturday 19 Dec', Sunday: 'Sunday 20 Dec', Monday: 'Monday 21 Dec', Travel: 'Other saved stops' };
+const dayAreas = { Friday: 'Butterworth to KL', Saturday: 'Klang & KL', Sunday: 'Petaling Jaya, Coalfields & KL', Monday: 'Bukit Bintang', Travel: 'Optional' };
 const modeNames = { walking: ['Walk', 'walk'], driving: ['Drive', 'drive'], transit: ['Transit', 'train'] };
-const dayTabs = { All: 'All', Saturday: 'Sat 19', Sunday: 'Sun 20', Monday: 'Mon 21', Travel: 'Travel' };
+const dayTabs = { All: 'All', Friday: 'Fri 18', Saturday: 'Sat 19', Sunday: 'Sun 20', Monday: 'Mon 21', Travel: 'Other' };
 const kindTabs = { All: 'All types', Food: 'Food', Visit: 'Sights', Other: 'Travel & stay' };
 const mobile = matchMedia('(max-width: 760px)');
 const state = { stops: [], selected: null, day: 'All', kind: 'All', search: '', mode: 'walking', modeChosen: false,
-  origin: 'gps', address: '', position: null, gps: 'pending', watch: null, generation: 0, revision: -1 };
+  origin: 'the-bed-bukit-bintang', address: '', position: null, gps: 'pending', watch: null, generation: 0, revision: -1 };
 let editor;
 let publicRead;
 
@@ -132,7 +132,7 @@ function renderRoute() {
   const typed = state.origin === 'address';
   const same = state.origin === state.selected.id;
   const originStop = state.stops.find(stop => stop.id === state.origin);
-  let origin = originStop?.query || '';
+  let origin = originStop?.coordinates || originStop?.query || '';
   let note = 'The map shows the route from your selected stop.';
   let status = 'Trip stop';
   if (typed) {
@@ -150,13 +150,13 @@ function renderRoute() {
     if (pos && state.gps === 'ready' && Number.isFinite(pos.accuracy)) status += ` · ±${Math.round(pos.accuracy)} m`;
   }
   if (same) { origin = ''; note = 'Your start and destination are the same. Select another stop for a route.'; }
-  const links = mapLinks(state.selected.query, origin, state.mode, phone);
+  const links = mapLinks(state.selected.coordinates || state.selected.query, origin, state.mode, phone);
   const map = $('map-frame');
   map.title = `${origin ? 'Google Maps route to' : 'Google Maps place for'} ${state.selected.name}`;
   if (map.getAttribute('src') !== links.embed) map.src = links.embed;
   $('directions').href = links.directions;
   $('directions').toggleAttribute('hidden', same || (typed && !origin));
-  $('pin').href = links.pin;
+  $('pin').href = state.selected.mapsCid ? `https://www.google.com/maps?cid=${state.selected.mapsCid}` : links.pin;
   $('gps-state').textContent = status;
   $('gps-state').dataset.status = phone ? state.gps : 'manual';
   $('route-status').textContent = note;
@@ -207,7 +207,7 @@ function selectStop(stop, save = true) {
   state.selected = stop;
   if (!state.modeChosen) state.mode = suggestedMode(stop);
   if (save && location.hash !== `#${stop.id}`) history.replaceState(null, '', `#${stop.id}`);
-  document.title = `${stop.name} · KL & the Coast`;
+  document.title = `${stop.name} · Klang & Kuala Lumpur`;
   $('place-name').textContent = stop.name;
   $('place-location').textContent = stop.location;
   $('place-day').textContent = dayNames[stop.day];
@@ -222,7 +222,7 @@ function selectStop(stop, save = true) {
 
 function fromHash() {
   return state.stops.find(stop => `#${stop.id}` === location.hash)
-    || state.stops.find(stop => stop.id === '118-mall') || state.stops[0];
+    || state.stops.find(stop => stop.id === 'seng-huat') || state.stops[0];
 }
 
 function updateOrigins() {
@@ -275,7 +275,7 @@ function applySnapshot(snapshot, preferredId) {
     $('map-frame').removeAttribute('src');
     $('directions').removeAttribute('href');
     $('pin').removeAttribute('href');
-    document.title = 'KL & the Coast · Trip map';
+    document.title = 'Klang & Kuala Lumpur · Trip map';
     $('empty-title').textContent = 'No trip stops yet';
     $('empty-copy').textContent = 'The first shared stop will appear here once it is added.';
     renderList();

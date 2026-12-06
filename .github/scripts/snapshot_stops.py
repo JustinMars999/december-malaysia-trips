@@ -1,17 +1,29 @@
 """Validate the public trip map response and save its visible stops."""
 
 import json
+from decimal import Decimal
 from pathlib import Path
+import re
 import sys
 
 
 SNAPSHOT = Path(__file__).resolve().parents[2] / "website/snapshots/current-stops.json"
 TEXT_FIELDS = ("id", "name", "query", "day", "kind", "location", "detail", "time")
 STOP_FIELDS = (*TEXT_FIELDS, "version")
+PIN_FIELDS = ("coordinates", "mapsCid")
+COORDINATE_PAIR = re.compile(r"([+-]?[0-9]+(?:\.[0-9]+)?),([+-]?[0-9]+(?:\.[0-9]+)?)")
 
 
 def nonnegative_integer(value):
     return type(value) is int and value >= 0
+
+
+def valid_coordinates(value):
+    match = COORDINATE_PAIR.fullmatch(value) if isinstance(value, str) else None
+    if not match:
+        return False
+    latitude, longitude = map(Decimal, match.groups())
+    return -90 <= latitude <= 90 and -180 <= longitude <= 180
 
 
 def canonical_snapshot(payload):
@@ -23,7 +35,7 @@ def canonical_snapshot(payload):
     stops = []
     ids = set()
     for position, stop in enumerate(payload["stops"], start=1):
-        if not isinstance(stop, dict) or set(stop) != set(STOP_FIELDS):
+        if not isinstance(stop, dict) or not set(STOP_FIELDS) <= stop.keys() <= set(STOP_FIELDS + PIN_FIELDS):
             raise ValueError(f"stop {position} has unexpected or missing fields")
         if not all(isinstance(stop[key], str) for key in TEXT_FIELDS):
             raise ValueError(f"stop {position} has a text field of the wrong type")
@@ -31,10 +43,16 @@ def canonical_snapshot(payload):
             raise ValueError(f"stop {position} needs an ID, name and map query")
         if not nonnegative_integer(stop["version"]):
             raise ValueError(f"stop {position} has an invalid version")
+        if "coordinates" in stop and not valid_coordinates(stop["coordinates"]):
+            raise ValueError(f"stop {position} has invalid coordinates")
+        if "mapsCid" in stop:
+            cid = stop["mapsCid"]
+            if not isinstance(cid, str) or not re.fullmatch(r"[1-9][0-9]{0,19}", cid) or int(cid) >= 2**64:
+                raise ValueError(f"stop {position} has an invalid Google Maps CID")
         if stop["id"] in ids:
             raise ValueError(f"stop {position} repeats a stop ID")
         ids.add(stop["id"])
-        stops.append({key: stop[key] for key in STOP_FIELDS})
+        stops.append({key: stop[key] for key in STOP_FIELDS + PIN_FIELDS if key in stop})
 
     return {"revision": payload["revision"], "stops": stops}
 

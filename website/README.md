@@ -39,7 +39,7 @@ While signed in, the owner can also open the [hosted history export](https://but
 
 ## Maintain the website source
 
-The source files below document the original Version 3 build. For the current stop list, read the [live stop feed](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops). The published map applies the Version 4 itinerary to the original stops and includes changes made through the stop editor. Use the current hosted Sites project when deploying changes.
+The source files below mirror the Version 4 phone map. The [itinerary](worker/itinerary.mjs) applies the selected route and its exact place pins to the original 39-stop seed. The [live stop feed](https://butterworth-kl-coast-map.marssoonhongwei.chatgpt.site/api/stops) includes changes made through the stop editor. Use the current hosted Sites project when deploying changes.
 
 - The [site entry](dist/index.html), [interface](dist/trip.js), [route links](dist/routes.js), [styles](dist/map.css) and [icon](dist/compass.svg) belong to the browser interface.
 - The [server entry](worker/index.mjs) serves the public stops and checks each editing request. The project uses a hosted D1 database bound as `DB`. Friend permissions live in that database. The daily GitHub snapshot contains the shared stops. The [database migrations](drizzle/) and [hosting manifest](.openai/hosting.json) accompany the [build script](scripts/build.mjs). The registered owner account is configured privately in hosting.

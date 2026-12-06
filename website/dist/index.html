@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#113e37">
-  <meta name="description" content="Choose a food stop or sight on the Butterworth, Kuala Lumpur and Port Dickson trip and get directions from your phone.">
-  <title>KL &amp; the Coast — Trip map</title>
+  <meta name="description" content="Follow the 18–21 December trip from Butterworth to Klang and Kuala Lumpur, with daily stops and directions from The Bed Bukit Bintang.">
+  <title>Klang &amp; Kuala Lumpur — Trip map</title>
   <link rel="icon" href="./compass.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./map.css">
   <script type="module" src="./trip.js"></script>
@@ -13,9 +13,9 @@
 <body>
   <a class="skip" href="#destination">Skip to selected stop</a>
   <header class="masthead">
-    <div class="brand"><img src="./compass.svg" width="39" height="39" alt=""><span>KL <i>&amp;</i> the Coast</span></div>
+    <div class="brand"><img src="./compass.svg" width="39" height="39" alt=""><span>Klang <i>&amp;</i> Kuala Lumpur</span></div>
     <span class="site-name">Trip map</span>
-    <span class="header-dates"><span data-icon="calendar"></span>19–21 Dec 2026</span>
+    <span class="header-dates"><span data-icon="calendar"></span>18–21 Dec 2026</span>
     <button type="button" id="manage-stops" class="manage-button" aria-haspopup="dialog" aria-controls="editor-dialog">Manage stops</button>
   </header>
   <button type="button" id="mobile-stops" class="mobile-stops" aria-controls="directory" aria-expanded="false"><span data-icon="list"></span>Choose a stop<span class="mobile-count" id="mobile-count"></span></button>
@@ -82,7 +82,7 @@
               <label for="new-query">Place and town, address or coordinates</label><input id="new-query" name="query" type="text" required maxlength="200" aria-describedby="query-hint" placeholder="e.g. Central Market, Kuala Lumpur">
               <p id="query-hint" class="editor-hint">Enter a branch name and town, a street address, or latitude and longitude from Google Maps.</p>
               <div class="editor-pair">
-                <div><label for="new-day">Trip day</label><select id="new-day" name="day"><option value="Saturday">Saturday 19 Dec</option><option value="Sunday">Sunday 20 Dec</option><option value="Monday">Monday 21 Dec</option><option value="Travel">Stations &amp; stays</option></select></div>
+                <div><label for="new-day">Trip day</label><select id="new-day" name="day"><option value="Friday">Friday 18 Dec</option><option value="Saturday" selected>Saturday 19 Dec</option><option value="Sunday">Sunday 20 Dec</option><option value="Monday">Monday 21 Dec</option><option value="Travel">Other saved stops</option></select></div>
                 <div><label for="new-kind">Type</label><select id="new-kind" name="kind"><option value="Visit">Sight</option><option value="Food">Food</option><option value="Travel">Travel</option><option value="Stay">Stay</option></select></div>
               </div>
               <label for="new-time">Visit time <span>(optional)</span></label><input id="new-time" name="time" type="text" maxlength="100" placeholder="e.g. 12:30–13:15">

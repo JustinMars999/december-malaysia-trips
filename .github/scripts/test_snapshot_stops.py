@@ -34,6 +34,29 @@ class SnapshotTests(unittest.TestCase):
         self.assertTrue(save_snapshot({"revision": 1, "stops": reversed_stops}, self.path))
         self.assertEqual(json.loads(self.path.read_text(encoding="utf-8"))["stops"], reversed_stops)
 
+    def test_pin_metadata_is_optional_and_saved_exactly(self):
+        save_snapshot(self.initial, self.path)
+        stops = self.initial["stops"]
+        cid = "17946304776972917250"
+        coordinates = "3.0426108,101.4495193"
+        stops[0].update(mapsCid=cid, coordinates=coordinates)
+        stops[1]["mapsCid"] = cid
+        stops[2]["coordinates"] = "-90,180"
+        self.assertTrue(save_snapshot(self.initial, self.path))
+        self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")), self.initial)
+        self.assertFalse(save_snapshot(self.initial, self.path))
+
+    def test_invalid_coordinates_and_cids(self):
+        invalid = {
+            "coordinates": [None, "", [3, 101], "3", "3,101,4", "90.01,100", "3,-181", "0,180.000000000000000001", "NaN,0"],
+            "mapsCid": [None, 123, "", "0", "-4", "123.3", "18446744073709551616"],
+        }
+        for field, values in invalid.items():
+            for value in values:
+                with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                    stop = dict(self.initial["stops"][0], **{field: value})
+                    canonical_snapshot({"revision": 0, "stops": [stop]})
+
     def test_edit_removal_empty_map_and_restoration(self):
         save_snapshot(self.initial, self.path)
         stop = dict(self.initial["stops"][0], name="Updated name", detail="", version=1)
